@@ -50,6 +50,20 @@ relancer `npm run build` : les bundles à la racine sont générés par Vite.
   appel à Google Fonts n'est nécessaire. Le build Netlify copie `fonts.css` et
   le dossier `fonts/` dans `dist/`.
 
+## Charte graphique
+
+| Usage | Couleur | Classe Tailwind |
+| --- | --- | --- |
+| Principale : boutons, liens, titres forts | bleu `#0054FF` | `brand-500` |
+| Principale : accents, progression | orange `#E86B03` | `accent-500` |
+| Secondaire : textes, fonds sombres | bleu nuit `#142438` | `navy-900` |
+| Secondaire : fond de page | crème `#F7F5E5` | `cream` |
+
+Les autres niveaux (`brand-50`, `sand`…) sont des nuances de ces quatre couleurs.
+Seule exception : le rouge des messages d'erreur. Sur l'orange, écrire en bleu nuit :
+le blanc y est trop peu contrasté. Le logo `logo-et-apres.svg` est la version
+finale, extraite de la charte en vectoriel.
+
 ## Données et comptes
 
 - Toutes les données métier vivent dans `backend/data/db.json` : questions du

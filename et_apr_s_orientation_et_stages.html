@@ -25,34 +25,31 @@
                         'sans': ['"Zain"', 'sans-serif'],
                     },
                     colors: {
-                        cream: '#FFFDF9',
-                        sand: '#F7F2EA',
-                        coral: {
-                            50: '#FFF3EF',
-                            100: '#FFE4DC',
-                            500: '#FF6B4A',
-                            600: '#E85232',
-                            700: '#C43B1E',
+                        cream: '#F7F5E5',
+                        sand: '#EFECD5',
+                        // Bleu et orange principaux de la charte, avec leurs nuances.
+                        brand: {
+                            50: '#EBF1FF',
+                            100: '#D6E3FF',
+                            500: '#0054FF',
+                            600: '#0046D6',
+                            700: '#0038AB',
+                        },
+                        accent: {
+                            100: '#FCE4CF',
+                            500: '#E86B03',
+                            700: '#9A4500',
                         },
                         navy: {
-                            800: '#1E2942',
-                            900: '#131B2E',
-                        },
-                        mint: {
-                            50: '#EEFBF6',
-                            500: '#10B981',
-                            600: '#059669',
-                        },
-                        sunny: {
-                            100: '#FEF3C7',
-                            400: '#FBBF24',
-                            500: '#F59E0B',
+                            50: '#E8EBEF',
+                            800: '#24364F',
+                            900: '#142438',
                         }
                     },
                     boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(19, 27, 46, 0.08)',
-                        'card': '0 4px 20px -2px rgba(19, 27, 46, 0.05)',
-                        'glow': '0 10px 30px -5px rgba(255, 107, 74, 0.35)',
+                        'soft': '0 10px 40px -10px rgba(20, 36, 56, 0.08)',
+                        'card': '0 4px 20px -2px rgba(20, 36, 56, 0.05)',
+                        'glow': '0 10px 30px -5px rgba(0, 84, 255, 0.35)',
                     }
                 }
             }
@@ -60,8 +57,8 @@
     </script>
     <style>
         body {
-            background-color: #FFFDF9;
-            color: #131B2E;
+            background-color: #F7F5E5;
+            color: #142438;
             overflow-x: hidden;
         }
         h1, h2, h3, .font-display, .font-zain {
@@ -87,7 +84,7 @@
     <!-- Styles du questionnaire React -->
     <link rel="stylesheet" href="questionnaire.css">
 </head>
-<body class="font-sans antialiased selection:bg-coral-500 selection:text-white">
+<body class="font-sans antialiased selection:bg-brand-500 selection:text-white">
 
     <!-- ===================================================================== -->
     <!-- NAVIGATION PRINCIPALE (8 SECTIONS / PAGES CLÉS)                     -->
@@ -99,7 +96,7 @@
                 <a href="#accueil" class="flex items-center gap-2.5 group">
                    <a href="#" class="flex items-center">
   <img 
-    src="LogoEtTexte.png" 
+    src="logo-et-apres.svg" 
     alt="Et Après ? - Boussole d'orientation" 
     class="h-10 md:h-12 w-auto object-contain"
   />
@@ -108,23 +105,23 @@
 
                 <!-- Liens Desktop (Navigation fluide vers les sections clés) -->
                 <nav class="hidden xl:flex items-center gap-6 text-sm font-semibold text-navy-800/80">
-                    <a href="#questionnaire" class="hover:text-coral-500 transition-colors flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-coral-500 animate-pulse"></span>
+                    <a href="#questionnaire" class="hover:text-brand-500 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
                         Test d'orientation
                     </a>
-                    <a href="#catalogue" class="hover:text-coral-500 transition-colors">Métiers & Secteurs</a>
-                    <a href="#recrutement" class="hover:text-coral-500 transition-colors">Qui recrute ?</a>
-                    <a href="#stages" class="hover:text-coral-500 transition-colors">Offres de stages</a>
-                    <a href="#histoire" class="hover:text-coral-500 transition-colors">Notre histoire</a>
-                    <a href="#partenaires" class="hover:text-coral-500 transition-colors">Partenaires</a>
+                    <a href="#catalogue" class="hover:text-brand-500 transition-colors">Métiers & Secteurs</a>
+                    <a href="#recrutement" class="hover:text-brand-500 transition-colors">Qui recrute ?</a>
+                    <a href="#stages" class="hover:text-brand-500 transition-colors">Offres de stages</a>
+                    <a href="#histoire" class="hover:text-brand-500 transition-colors">Notre histoire</a>
+                    <a href="#partenaires" class="hover:text-brand-500 transition-colors">Partenaires</a>
                 </nav>
 
                 <!-- Boutons d'action (rendus selon l'état de connexion) -->
                 <div id="authNavDesktop" class="hidden sm:flex items-center gap-3">
-                    <button onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-bold text-navy-900 hover:text-coral-500 transition-colors rounded-xl">
+                    <button onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-bold text-navy-900 hover:text-brand-500 transition-colors rounded-xl">
                         Connexion
                     </button>
-                    <button onclick="openAuthModal('register')" class="px-5 py-2.5 text-sm font-bold text-white bg-navy-900 hover:bg-coral-500 transition-all rounded-2xl shadow-sm hover:shadow-glow">
+                    <button onclick="openAuthModal('register')" class="px-5 py-2.5 text-sm font-bold text-white bg-navy-900 hover:bg-brand-500 transition-all rounded-2xl shadow-sm hover:shadow-glow">
                         Crée ton compte
                     </button>
                 </div>
@@ -139,7 +136,7 @@
         <!-- Tiroir Navigation Mobile (les 8 accès) -->
         <div id="mobileMenu" class="hidden xl:hidden bg-cream border-b border-navy-900/10 px-4 pt-2 pb-6 space-y-2 shadow-lg">
             <a href="#accueil" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-navy-900 hover:bg-sand">1. Accueil</a>
-            <a href="#questionnaire" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-coral-600 bg-coral-50">2. Questionnaire d'orientation</a>
+            <a href="#questionnaire" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-brand-600 bg-brand-50">2. Questionnaire d'orientation</a>
             <a href="#catalogue" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-navy-900 hover:bg-sand">3. Catalogue des métiers & secteurs</a>
             <a href="#recrutement" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-navy-900 hover:bg-sand">4. Secteurs qui recrutent le plus</a>
             <a href="#stages" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-navy-900 hover:bg-sand">5. Offres de stages</a>
@@ -147,7 +144,7 @@
             <a href="#partenaires" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl font-semibold text-navy-900 hover:bg-sand">7. Nos partenaires</a>
             <div id="authNavMobile" class="pt-3 flex flex-col sm:flex-row gap-2 px-2">
                 <button onclick="toggleMobileMenu(); openAuthModal('login')" class="w-full py-3 rounded-xl font-bold border border-navy-900/15 text-navy-900">Connexion</button>
-                <button onclick="toggleMobileMenu(); openAuthModal('register')" class="w-full py-3 rounded-xl font-bold bg-coral-500 text-white">Inscription gratuite</button>
+                <button onclick="toggleMobileMenu(); openAuthModal('register')" class="w-full py-3 rounded-xl font-bold bg-brand-500 text-white">Inscription gratuite</button>
             </div>
         </div>
     </header>
@@ -158,19 +155,19 @@
         <!-- ================================================================= -->
         <section id="accueil" class="relative pt-10 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
             <!-- Décors d'arrière-plan organiques -->
-            <div class="absolute top-10 -left-24 w-80 h-80 bg-coral-100/70 rounded-full blur-3xl -z-10"></div>
-            <div class="absolute bottom-0 right-0 w-96 h-96 bg-sunny-100/80 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute top-10 -left-24 w-80 h-80 bg-brand-100/70 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-accent-100/80 rounded-full blur-3xl -z-10"></div>
 
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid lg:grid-cols-12 gap-12 items-center">
                     <!-- Colonne Texte Hero -->
                     <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-coral-50 border border-coral-500/20 text-coral-600 text-sm font-bold">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 border border-brand-500/20 text-brand-600 text-sm font-bold">
                             <span>Orientation sans pression & Stages découverte</span>
                         </div>
 
                         <h1 class="text-5xl sm:text-6xl lg:text-7xl font-black text-navy-900 tracking-tight">
-                            Et après, <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral-500 to-sunny-500">tu fais quoi ?</span>
+                            Et après, <span class="text-brand-500">tu fais quoi ?</span>
                         </h1>
 
                         <p class="text-lg sm:text-xl text-navy-800/80 leading-relaxed max-w-2xl mx-auto lg:mx-0">
@@ -179,7 +176,7 @@
 
                         <!-- CTA Principal + CTA Secondaire -->
                         <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-                            <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-base shadow-glow transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
+                            <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-base shadow-glow transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2.5">
                                 <span>Crée ton compte et découvre ce qui te fait vibrer</span>
                             </button>
                             <a href="#questionnaire" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white hover:bg-sand text-navy-900 border border-navy-900/10 font-bold text-base transition-all flex items-center justify-center gap-2">
@@ -188,7 +185,7 @@
                         </div>
 
                         <!-- Badges de réassurance -->
-                        <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-semibold text-navy-800/70">
+                        <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm font-semibold text-navy-800/75">
                             <div class="flex items-center gap-2">
                                 <span>100% Gratuit pour les jeunes</span>
                             </div>
@@ -208,11 +205,11 @@
                             <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-navy-900/5 relative z-10">
                                 <div class="flex items-center justify-between mb-6">
                                     <div class="flex items-center gap-3">
-                                        <div class="w-12 h-12 rounded-2xl bg-coral-100 text-coral-600 flex items-center justify-center font-zain font-black text-2xl">
+                                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center font-zain font-black text-2xl">
                                             🎯
                                         </div>
                                         <div>
-                                            <p class="text-xs font-bold uppercase tracking-wider text-coral-500">Ton parcours sur mesure</p>
+                                            <p class="text-xs font-bold uppercase tracking-wider text-brand-500">Ton parcours sur mesure</p>
                                             <h3 class="text-2xl font-extrabold text-navy-900">Teste avant de choisir</h3>
                                         </div>
                                     </div>
@@ -221,24 +218,24 @@
                                 <!-- Simulation visuelle des étapes -->
                                 <div class="space-y-3.5">
                                     <div class="p-4 rounded-2xl bg-sand/70 flex items-center gap-4">
-                                        <span class="w-8 h-8 rounded-xl bg-coral-500 text-white font-bold flex items-center justify-center shrink-0">1</span>
+                                        <span class="w-8 h-8 rounded-xl bg-brand-500 text-white font-bold flex items-center justify-center shrink-0">1</span>
                                         <div>
                                             <p class="font-bold text-navy-900 text-sm">Explore tes centres d'intérêt</p>
-                                            <p class="text-xs text-navy-800/70">Un quiz rapide sans jargon scolaire</p>
+                                            <p class="text-xs text-navy-800/75">Un quiz rapide sans jargon scolaire</p>
                                         </div>
                                     </div>
                                     <div class="p-4 rounded-2xl bg-sand/70 flex items-center gap-4">
-                                        <span class="w-8 h-8 rounded-xl bg-sunny-500 text-white font-bold flex items-center justify-center shrink-0">2</span>
+                                        <span class="w-8 h-8 rounded-xl bg-accent-500 text-navy-900 font-bold flex items-center justify-center shrink-0">2</span>
                                         <div>
                                             <p class="font-bold text-navy-900 text-sm">Découvre 60+ métiers concrets</p>
-                                            <p class="text-xs text-navy-800/70">Tech, artisanat, santé, design, environnement...</p>
+                                            <p class="text-xs text-navy-800/75">Tech, artisanat, santé, design, environnement...</p>
                                         </div>
                                     </div>
-                                    <div class="p-4 rounded-2xl bg-mint-50 border border-mint-500/20 flex items-center gap-4">
-                                        <span class="w-8 h-8 rounded-xl bg-mint-500 text-white font-bold flex items-center justify-center shrink-0">3</span>
+                                    <div class="p-4 rounded-2xl bg-navy-50 border border-navy-900/20 flex items-center gap-4">
+                                        <span class="w-8 h-8 rounded-xl bg-navy-900 text-white font-bold flex items-center justify-center shrink-0">3</span>
                                         <div>
                                             <p class="font-bold text-navy-900 text-sm">Décroche un stage d'immersion</p>
-                                            <p class="text-xs text-navy-800/70">Postule en 2 clics sur ta motivation</p>
+                                            <p class="text-xs text-navy-800/75">Postule en 2 clics sur ta motivation</p>
                                         </div>
                                     </div>
                                 </div>
@@ -272,7 +269,7 @@
                             Trouver sa voie n’est pas toujours évident. Avec <strong>Et Après ?</strong>, explore le monde professionnel, découvre de nouvelles passions et expérimente différents métiers grâce à des stages. Avance à ton rythme et construis un avenir qui te ressemble.
                         </p>
                         <div class="pt-1">
-                            <button onclick="openAuthModal('register')" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-navy-900 hover:bg-coral-500 text-white font-bold text-sm transition-all">
+                            <button onclick="openAuthModal('register')" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-navy-900 hover:bg-brand-500 text-white font-bold text-sm transition-all">
                                 <span>Inscris-toi et fais le premier pas vers ton avenir !</span>
                             </button>
                         </div>
@@ -287,7 +284,7 @@
         <section id="questionnaire" class="py-20 lg:py-24">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
-                    <span class="inline-block px-4 py-1.5 rounded-full bg-coral-100 text-coral-700 font-bold text-xs uppercase tracking-wider">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-brand-100 text-brand-700 font-bold text-xs uppercase tracking-wider">
                         Test interactif • 8 questions
                     </span>
                     <h2 class="text-4xl sm:text-5xl font-black text-navy-900">
@@ -302,12 +299,12 @@
                 <div id="quizContainer" class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-navy-900/10 transition-all">
                     <!-- Questionnaire React (questionnaire.js) -->
                     <div id="questionnaire-root">
-                        <p class="text-navy-800/70 text-sm">Chargement du test…</p>
+                        <p class="text-navy-800/75 text-sm">Chargement du test…</p>
                         <noscript>
                             <p class="text-navy-800/80 text-sm">
                                 Le test interactif nécessite JavaScript. Tu peux tout de même explorer
-                                <a href="#catalogue" class="text-coral-600 font-bold underline">les 12 univers professionnels</a>
-                                et <a href="#stages" class="text-coral-600 font-bold underline">les offres de stages</a>.
+                                <a href="#catalogue" class="text-brand-600 font-bold underline">les 12 univers professionnels</a>
+                                et <a href="#stages" class="text-brand-600 font-bold underline">les offres de stages</a>.
                             </p>
                         </noscript>
                     </div>
@@ -322,7 +319,7 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 text-white p-7 sm:p-10 lg:p-12 shadow-soft border border-navy-900/40">
                     <div class="absolute -right-16 -top-16 w-72 h-72 bg-white/15 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-sunny-400/20 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-accent-500/20 rounded-full blur-3xl pointer-events-none"></div>
 
                     <div class="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                         <div class="lg:col-span-7 space-y-4">
@@ -357,7 +354,7 @@
                         </div>
                     </div>
 
-                    <p class="relative z-10 mt-8 text-xs font-bold uppercase tracking-wider text-white/60">Nos conseillers</p>
+                    <p class="relative z-10 mt-8 text-xs font-bold uppercase tracking-wider text-white/75">Nos conseillers</p>
                     <div id="counselorsLanding" class="relative z-10 mt-3 grid sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
                 </div>
             </div>
@@ -384,7 +381,7 @@
                     <!-- Barre de recherche rapide métiers -->
                     <div class="relative w-full md:w-80">
                         <i data-lucide="search" class="w-5 h-5 text-navy-800/40 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="jobSearchInput" oninput="applySectorFilters()" placeholder="Rechercher un métier (ex: UX, cuisinier...)" class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-navy-900/10 text-sm font-medium focus:outline-none focus:border-coral-500 shadow-sm">
+                        <input type="text" id="jobSearchInput" oninput="applySectorFilters()" placeholder="Rechercher un métier (ex: UX, cuisinier...)" class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-white border border-navy-900/10 text-sm font-medium focus:outline-none focus:border-brand-500 shadow-sm">
                     </div>
                 </div>
 
@@ -393,16 +390,16 @@
                     <button onclick="setSectorTag('all')" data-tag="all" class="tag-filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-navy-900 text-white shrink-0 transition-all">
                         Tous les secteurs (12)
                     </button>
-                    <button onclick="setSectorTag('digital')" data-tag="digital" class="tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-coral-50 border border-navy-900/10 shrink-0 transition-all">
+                    <button onclick="setSectorTag('digital')" data-tag="digital" class="tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-brand-50 border border-navy-900/10 shrink-0 transition-all">
                         💻 Numérique & Création
                     </button>
-                    <button onclick="setSectorTag('humain')" data-tag="humain" class="tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-coral-50 border border-navy-900/10 shrink-0 transition-all">
+                    <button onclick="setSectorTag('humain')" data-tag="humain" class="tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-brand-50 border border-navy-900/10 shrink-0 transition-all">
                         🤝 Humain, Santé & Service
                     </button>
-                    <button onclick="setSectorTag('terrain')" data-tag="terrain" class="tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-coral-50 border border-navy-900/10 shrink-0 transition-all">
+                    <button onclick="setSectorTag('terrain')" data-tag="terrain" class="tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-brand-50 border border-navy-900/10 shrink-0 transition-all">
                         🛠️ Terrain, Nature & Artisanat
                     </button>
-                    <button onclick="setSectorTag('gestion')" data-tag="gestion" class="tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-coral-50 border border-navy-900/10 shrink-0 transition-all">
+                    <button onclick="setSectorTag('gestion')" data-tag="gestion" class="tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-brand-50 border border-navy-900/10 shrink-0 transition-all">
                         📊 Gestion, Droit & Commerce
                     </button>
                 </div>
@@ -425,7 +422,7 @@
                 <div class="grid lg:grid-cols-12 gap-12 items-start">
                     <!-- Colonne gauche : Ceux qui recrutent le plus -->
                     <div class="lg:col-span-7 space-y-6">
-                        <span class="inline-block px-4 py-1.5 rounded-full bg-mint-50 text-mint-600 border border-mint-500/20 font-bold text-xs uppercase tracking-wider">
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-navy-50 text-navy-900 border border-navy-900/20 font-bold text-xs uppercase tracking-wider">
                             Opportunités fortes
                         </span>
                         <h2 class="text-4xl sm:text-5xl font-black text-navy-900">
@@ -437,58 +434,58 @@
 
                         <div class="space-y-4 pt-2">
                             <!-- Secteur porteur 1 -->
-                            <div class="bg-white p-5 rounded-2xl border border-navy-900/10 shadow-card hover:border-coral-500/40 transition-all">
+                            <div class="bg-white p-5 rounded-2xl border border-navy-900/10 shadow-card hover:border-brand-500/40 transition-all">
                                 <div class="flex items-center justify-between mb-2">
                                     <h3 class="text-2xl font-extrabold text-navy-900">
                                         Informatique, Tech & Cybersécurité
                                     </h3>
-                                    <span class="px-3 py-1 rounded-full bg-coral-50 text-coral-600 text-xs font-bold">+34% d'offres</span>
+                                    <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-bold">+34% d'offres</span>
                                 </div>
                                 <p class="text-sm text-navy-800/75 mb-3">Forte demande sur le support, le développement web, la data et la protection des données.</p>
                                 <div class="w-full h-2 bg-sand rounded-full overflow-hidden">
-                                    <div class="h-full bg-coral-500 rounded-full" style="width: 92%"></div>
+                                    <div class="h-full bg-brand-500 rounded-full" style="width: 92%"></div>
                                 </div>
                             </div>
 
                             <!-- Secteur porteur 2 -->
-                            <div class="bg-white p-5 rounded-2xl border border-navy-900/10 shadow-card hover:border-coral-500/40 transition-all">
+                            <div class="bg-white p-5 rounded-2xl border border-navy-900/10 shadow-card hover:border-brand-500/40 transition-all">
                                 <div class="flex items-center justify-between mb-2">
                                     <h3 class="text-2xl font-extrabold text-navy-900">
                                         Santé, Paramédical & Social
                                     </h3>
-                                    <span class="px-3 py-1 rounded-full bg-mint-50 text-mint-600 text-xs font-bold">Tension élevée</span>
+                                    <span class="px-3 py-1 rounded-full bg-navy-50 text-navy-900 text-xs font-bold">Tension élevée</span>
                                 </div>
                                 <p class="text-sm text-navy-800/75 mb-3">Les structures de soin, pharmacies et associations cherchent constamment des jeunes engagés.</p>
                                 <div class="w-full h-2 bg-sand rounded-full overflow-hidden">
-                                    <div class="h-full bg-mint-500 rounded-full" style="width: 89%"></div>
+                                    <div class="h-full bg-navy-900 rounded-full" style="width: 89%"></div>
                                 </div>
                             </div>
 
                             <!-- Secteur porteur 3 -->
-                            <div class="bg-white p-5 rounded-2xl border border-navy-900/10 shadow-card hover:border-coral-500/40 transition-all">
+                            <div class="bg-white p-5 rounded-2xl border border-navy-900/10 shadow-card hover:border-brand-500/40 transition-all">
                                 <div class="flex items-center justify-between mb-2">
                                     <h3 class="text-2xl font-extrabold text-navy-900">
                                         Artisanat, BTP & Industrie
                                     </h3>
-                                    <span class="px-3 py-1 rounded-full bg-sunny-100 text-amber-800 text-xs font-bold">Savoir-faire recherché</span>
+                                    <span class="px-3 py-1 rounded-full bg-accent-100 text-accent-700 text-xs font-bold">Savoir-faire recherché</span>
                                 </div>
                                 <p class="text-sm text-navy-800/75 mb-3">Électriciens, menuisiers, boulangers, techniciens de maintenance : des métiers concrets qui recrutent vite.</p>
                                 <div class="w-full h-2 bg-sand rounded-full overflow-hidden">
-                                    <div class="h-full bg-sunny-500 rounded-full" style="width: 85%"></div>
+                                    <div class="h-full bg-accent-500 rounded-full" style="width: 85%"></div>
                                 </div>
                             </div>
 
                             <!-- Secteur porteur 4 -->
-                            <div class="bg-white p-5 rounded-2xl border border-navy-900/10 shadow-card hover:border-coral-500/40 transition-all">
+                            <div class="bg-white p-5 rounded-2xl border border-navy-900/10 shadow-card hover:border-brand-500/40 transition-all">
                                 <div class="flex items-center justify-between mb-2">
                                     <h3 class="text-2xl font-extrabold text-navy-900">
                                         Hôtellerie, Restauration & Commerce
                                     </h3>
-                                    <span class="px-3 py-1 rounded-full bg-coral-50 text-coral-600 text-xs font-bold">Accès immédiat</span>
+                                    <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-600 text-xs font-bold">Accès immédiat</span>
                                 </div>
                                 <p class="text-sm text-navy-800/75 mb-3">Idéal pour une première immersion rapide au contact direct du public et du travail d'équipe.</p>
                                 <div class="w-full h-2 bg-sand rounded-full overflow-hidden">
-                                    <div class="h-full bg-coral-500 rounded-full" style="width: 82%"></div>
+                                    <div class="h-full bg-brand-500 rounded-full" style="width: 82%"></div>
                                 </div>
                             </div>
                         </div>
@@ -497,9 +494,9 @@
                     <!-- Colonne droite : Ce que regardent vraiment les recruteurs -->
                     <div class="lg:col-span-5">
                         <div class="bg-navy-900 text-white rounded-3xl p-8 sm:p-10 shadow-soft relative overflow-hidden">
-                            <div class="absolute -top-16 -right-16 w-48 h-48 bg-coral-500/20 rounded-full blur-2xl"></div>
+                            <div class="absolute -top-16 -right-16 w-48 h-48 bg-brand-500/20 rounded-full blur-2xl"></div>
                             
-                            <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-sunny-400 font-bold text-xs uppercase tracking-wider mb-4">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-accent-500 text-navy-900 font-bold text-xs uppercase tracking-wider mb-4">
                                 Zéro complexe sur ton CV
                             </span>
                             <h3 class="text-3xl sm:text-4xl font-extrabold mb-4">
@@ -533,7 +530,7 @@
                             </div>
 
                             <div class="mt-8 pt-6 border-t border-white/10">
-                                <a href="#stages" class="w-full py-3.5 px-6 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                                <a href="#stages" class="w-full py-3.5 px-6 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
                                     <span>Voir les stages sans expérience requise</span>
                                 </a>
                             </div>
@@ -549,7 +546,7 @@
         <section id="stages" class="py-20 bg-sand/70 border-y border-navy-900/5">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
-                    <span class="inline-block px-4 py-1.5 rounded-full bg-coral-100 text-coral-700 font-bold text-xs uppercase tracking-wider">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-brand-100 text-brand-700 font-bold text-xs uppercase tracking-wider">
                         Candidature en 2 clics
                     </span>
                     <h2 class="text-4xl sm:text-5xl font-black text-navy-900">
@@ -563,15 +560,15 @@
                 <!-- Barre de filtres des stages -->
                 <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-card border border-navy-900/10 mb-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
-                        <label class="block text-xs font-bold text-navy-800/60 uppercase mb-1.5">Secteur</label>
-                        <select id="stageSectorFilter" onchange="applyStageFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-sand/60 border border-navy-900/10 text-sm font-semibold text-navy-900 focus:outline-none focus:border-coral-500">
+                        <label class="block text-xs font-bold text-navy-800/75 uppercase mb-1.5">Secteur</label>
+                        <select id="stageSectorFilter" onchange="applyStageFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-sand/60 border border-navy-900/10 text-sm font-semibold text-navy-900 focus:outline-none focus:border-brand-500">
                             <option value="all">Tous les secteurs</option>
                             <!-- Options peuplées dynamiquement -->
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-navy-800/60 uppercase mb-1.5">Durée souhaitée</label>
-                        <select id="stageDurationFilter" onchange="applyStageFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-sand/60 border border-navy-900/10 text-sm font-semibold text-navy-900 focus:outline-none focus:border-coral-500">
+                        <label class="block text-xs font-bold text-navy-800/75 uppercase mb-1.5">Durée souhaitée</label>
+                        <select id="stageDurationFilter" onchange="applyStageFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-sand/60 border border-navy-900/10 text-sm font-semibold text-navy-900 focus:outline-none focus:border-brand-500">
                             <option value="all">Toutes les durées</option>
                             <option value="observation">1 à 2 semaines (Observation)</option>
                             <option value="decouverte">1 à 2 mois (Découverte)</option>
@@ -579,8 +576,8 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-navy-800/60 uppercase mb-1.5">Ville / Modalité</label>
-                        <select id="stageLocationFilter" onchange="applyStageFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-sand/60 border border-navy-900/10 text-sm font-semibold text-navy-900 focus:outline-none focus:border-coral-500">
+                        <label class="block text-xs font-bold text-navy-800/75 uppercase mb-1.5">Ville / Modalité</label>
+                        <select id="stageLocationFilter" onchange="applyStageFilters()" class="w-full px-3.5 py-2.5 rounded-xl bg-sand/60 border border-navy-900/10 text-sm font-semibold text-navy-900 focus:outline-none focus:border-brand-500">
                             <option value="all">Partout en France</option>
                             <option value="Paris">Paris & Île-de-France</option>
                             <option value="Lyon">Lyon</option>
@@ -617,7 +614,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
                 
                 <!-- Témoignage mis en avant : Sarah, 24 ans -->
-                <div class="bg-gradient-to-br from-coral-500 to-coral-600 rounded-3xl p-8 sm:p-12 lg:p-14 text-white shadow-glow relative overflow-hidden">
+                <div class="bg-gradient-to-br from-brand-500 to-brand-600 rounded-3xl p-8 sm:p-12 lg:p-14 text-white shadow-glow relative overflow-hidden">
                     <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
                         <svg width="320" height="320" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
                     </div>
@@ -625,17 +622,17 @@
                     <div class="grid lg:grid-cols-12 gap-8 items-center relative z-10">
                         <div class="lg:col-span-4 flex flex-col items-center text-center">
                             <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white/20 p-1.5 mb-4 backdrop-blur-sm">
-                                <img src="https://placehold.co/200x200/FFF3EF/E85232?text=Sarah" alt="Portrait de Sarah" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/200x200/ffffff/131B2E?text=S'">
+                                <img src="https://placehold.co/200x200/EBF1FF/0054FF?text=Sarah" alt="Portrait de Sarah" class="w-full h-full object-cover rounded-full" onerror="this.src='https://placehold.co/200x200/ffffff/131B2E?text=S'">
                             </div>
-                            <span class="px-3.5 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-1">
+                            <span class="px-3.5 py-1 rounded-full bg-navy-900/30 text-xs font-bold uppercase tracking-wider mb-1">
                                 Retour d'expérience
                             </span>
                             <h3 class="text-2xl font-extrabold">Sarah, 24 ans</h3>
-                            <p class="text-white/85 text-sm font-medium">Étudiante en réorientation</p>
+                            <p class="text-white text-sm font-medium">Étudiante en réorientation</p>
                         </div>
 
                         <div class="lg:col-span-8 space-y-4 text-center lg:text-left">
-                            <div class="inline-flex items-center gap-1 text-sunny-400 text-xl tracking-widest" aria-label="5 étoiles sur 5">
+                            <div class="inline-flex items-center gap-1 text-white text-xl tracking-widest" aria-label="5 étoiles sur 5">
                                 ★★★★★
                             </div>
                             <h4 class="text-3xl sm:text-4xl font-black leading-tight">
@@ -662,11 +659,11 @@
                         </p>
                         <div class="grid sm:grid-cols-2 gap-4 pt-2">
                             <div class="p-4 rounded-2xl bg-white border border-navy-900/10">
-                                <p class="font-zain font-black text-3xl text-coral-500">100%</p>
+                                <p class="font-zain font-black text-3xl text-brand-500">100%</p>
                                 <p class="text-sm font-semibold text-navy-900">Bienveillance & zéro jugement sur le parcours scolaire</p>
                             </div>
                             <div class="p-4 rounded-2xl bg-white border border-navy-900/10">
-                                <p class="font-zain font-black text-3xl text-mint-600">12 univers</p>
+                                <p class="font-zain font-black text-3xl text-navy-900">12 univers</p>
                                 <p class="text-sm font-semibold text-navy-900">Des métiers manuels aux métiers du numérique</p>
                             </div>
                         </div>
@@ -676,21 +673,21 @@
                         <h3 class="text-2xl font-extrabold text-navy-900">Nos 3 engagements envers toi</h3>
                         <div class="space-y-4">
                             <div class="bg-white p-4 rounded-2xl flex items-start gap-3.5 shadow-sm">
-                                <span class="w-8 h-8 rounded-xl bg-coral-100 text-coral-600 font-bold flex items-center justify-center shrink-0">01</span>
+                                <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-600 font-bold flex items-center justify-center shrink-0">01</span>
                                 <div>
                                     <h4 class="font-bold text-navy-900">Droit à l'erreur et à l'exploration</h4>
                                     <p class="text-sm text-navy-800/75">Découvrir qu'un métier n'est pas fait pour soi est déjà une immense réussite.</p>
                                 </div>
                             </div>
                             <div class="bg-white p-4 rounded-2xl flex items-start gap-3.5 shadow-sm">
-                                <span class="w-8 h-8 rounded-xl bg-sunny-100 text-amber-700 font-bold flex items-center justify-center shrink-0">02</span>
+                                <span class="w-8 h-8 rounded-xl bg-accent-100 text-accent-700 font-bold flex items-center justify-center shrink-0">02</span>
                                 <div>
                                     <h4 class="font-bold text-navy-900">Accessibilité pour tous les profils</h4>
                                     <p class="text-sm text-navy-800/75">Lycéens, étudiants, jeunes en décrochage ou en reconversion : chacun a sa place.</p>
                                 </div>
                             </div>
                             <div class="bg-white p-4 rounded-2xl flex items-start gap-3.5 shadow-sm">
-                                <span class="w-8 h-8 rounded-xl bg-mint-50 text-mint-600 font-bold flex items-center justify-center shrink-0">03</span>
+                                <span class="w-8 h-8 rounded-xl bg-navy-50 text-navy-900 font-bold flex items-center justify-center shrink-0">03</span>
                                 <div>
                                     <h4 class="font-bold text-navy-900">Accompagnement humain et local</h4>
                                     <p class="text-sm text-navy-800/75">Un pont direct avec les acteurs publics de l'emploi et de l'insertion près de chez toi.</p>
@@ -722,45 +719,45 @@
 
                 <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <!-- Partenaire 1 : France Travail -->
-                    <a href="https://www.francetravail.fr" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-3xl bg-cream border border-navy-900/10 hover:border-coral-500 transition-all shadow-card flex flex-col justify-between">
+                    <a href="https://www.francetravail.fr" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-3xl bg-cream border border-navy-900/10 hover:border-brand-500 transition-all shadow-card flex flex-col justify-between">
                         <div>
-                            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-700 flex items-center justify-center font-black text-lg mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center font-black text-lg mb-4">
                                 FT
                             </div>
-                            <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-coral-500 transition-colors">France Travail</h3>
+                            <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-brand-500 transition-colors">France Travail</h3>
                             <p class="text-sm text-navy-800/75 mt-2">Accède aux immersions professionnelles (PMSMP), ateliers de découverte et offres sur tout le territoire.</p>
                         </div>
-                        <div class="pt-4 mt-4 border-t border-navy-900/5 flex items-center justify-between text-xs font-bold text-coral-500">
+                        <div class="pt-4 mt-4 border-t border-navy-900/5 flex items-center justify-between text-xs font-bold text-brand-500">
                             <span>Visiter francetravail.fr</span>
                            
                         </div>
                     </a>
 
                     <!-- Partenaire 2 : Missions Locales -->
-                    <a href="https://www.unml.info" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-3xl bg-cream border border-navy-900/10 hover:border-coral-500 transition-all shadow-card flex flex-col justify-between">
+                    <a href="https://www.unml.info" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-3xl bg-cream border border-navy-900/10 hover:border-brand-500 transition-all shadow-card flex flex-col justify-between">
                         <div>
-                            <div class="w-12 h-12 rounded-2xl bg-coral-50 text-coral-600 flex items-center justify-center font-black text-lg mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center font-black text-lg mb-4">
                                 ML
                             </div>
-                            <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-coral-500 transition-colors">Les Missions Locales</h3>
+                            <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-brand-500 transition-colors">Les Missions Locales</h3>
                             <p class="text-sm text-navy-800/75 mt-2">Un accompagnement personnalisé pour les 16-25 ans : orientation, conventions de stage, logement et mobilité.</p>
                         </div>
-                        <div class="pt-4 mt-4 border-t border-navy-900/5 flex items-center justify-between text-xs font-bold text-coral-500">
+                        <div class="pt-4 mt-4 border-t border-navy-900/5 flex items-center justify-between text-xs font-bold text-brand-500">
                             <span>Trouver ma Mission Locale</span>
                            
                         </div>
                     </a>
 
                     <!-- Partenaire 3 : 1jeune1solution -->
-                    <a href="https://www.1jeune1solution.gouv.fr" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-3xl bg-cream border border-navy-900/10 hover:border-coral-500 transition-all shadow-card flex flex-col justify-between">
+                    <a href="https://www.1jeune1solution.gouv.fr" target="_blank" rel="noopener noreferrer" class="group p-6 rounded-3xl bg-cream border border-navy-900/10 hover:border-brand-500 transition-all shadow-card flex flex-col justify-between">
                         <div>
-                            <div class="w-12 h-12 rounded-2xl bg-mint-50 text-mint-600 flex items-center justify-center font-black text-lg mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy-900 flex items-center justify-center font-black text-lg mb-4">
                                 1J1S
                             </div>
-                            <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-coral-500 transition-colors">1jeune1solution</h3>
+                            <h3 class="text-xl font-extrabold text-navy-900 group-hover:text-brand-500 transition-colors">1jeune1solution</h3>
                             <p class="text-sm text-navy-800/75 mt-2">La plateforme gouvernementale regroupant les aides financières, le mentorat et les dispositifs jeunes.</p>
                         </div>
-                        <div class="pt-4 mt-4 border-t border-navy-900/5 flex items-center justify-between text-xs font-bold text-coral-500">
+                        <div class="pt-4 mt-4 border-t border-navy-900/5 flex items-center justify-between text-xs font-bold text-brand-500">
                             <span>Découvrir les aides</span>
                            
                         </div>
@@ -769,14 +766,14 @@
                     <!-- Partenaire 4 : Réseau Entreprises Accueillantes -->
                     <div class="p-6 rounded-3xl bg-sand/70 border border-navy-900/10 flex flex-col justify-between">
                         <div>
-                            <div class="w-12 h-12 rounded-2xl bg-sunny-100 text-amber-700 flex items-center justify-center font-black text-lg mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-accent-100 text-accent-700 flex items-center justify-center font-black text-lg mb-4">
                                 EE
                             </div>
                             <h3 class="text-xl font-extrabold text-navy-900">Entreprises Engagées</h3>
                             <p class="text-sm text-navy-800/75 mt-2">PME, artisans, associations et grands groupes signataires de notre charte d'accueil bienveillant.</p>
                         </div>
                         <div class="pt-4 mt-4 border-t border-navy-900/5">
-                            <button onclick="showToast('Espace recruteur : contactez partenariats@et-apres.fr')" class="text-xs font-bold text-navy-900 hover:text-coral-500 flex items-center gap-1.5">
+                            <button onclick="showToast('Espace recruteur : contactez partenariats@et-apres.fr')" class="text-xs font-bold text-navy-900 hover:text-brand-500 flex items-center gap-1.5">
                                 <span>Devenir entreprise d'accueil</span>
                             </button>
                         </div>
@@ -790,21 +787,21 @@
         <!-- ================================================================= -->
         <section class="py-16 px-4 sm:px-6 lg:px-8">
             <div class="max-w-6xl mx-auto bg-navy-900 rounded-3xl p-8 sm:p-14 text-center text-white relative overflow-hidden shadow-soft">
-                <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-coral-500/25 rounded-full blur-3xl"></div>
-                <div class="absolute -right-20 -top-20 w-72 h-72 bg-sunny-500/20 rounded-full blur-3xl"></div>
+                <div class="absolute -left-20 -bottom-20 w-72 h-72 bg-brand-500/25 rounded-full blur-3xl"></div>
+                <div class="absolute -right-20 -top-20 w-72 h-72 bg-accent-500/20 rounded-full blur-3xl"></div>
 
                 <div class="relative z-10 max-w-3xl mx-auto space-y-6">
-                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-coral-500 font-bold text-xs uppercase tracking-wider">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-accent-500 text-navy-900 font-bold text-xs uppercase tracking-wider">
                         Prêt(e) à passer à l'action ?
                     </span>
                     <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight">
-                        Ton avenir ne se devine pas, <span class="text-coral-500">il s’expérimente !</span>
+                        Ton avenir ne se devine pas, <span class="text-accent-500">il s’expérimente !</span>
                     </h2>
                     <p class="text-base sm:text-lg text-white/80 leading-relaxed">
                         Tu hésites encore sur ton avenir professionnel ? Découvre des métiers, explore de nouveaux univers et réalise des stages qui te ressemblent. Avec <strong>Et Après ?</strong>, transforme tes interrogations en expériences et tes envies en projets.
                     </p>
                     <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-base shadow-glow transition-all transform hover:-translate-y-0.5">
+                        <button onclick="openAuthModal('register')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-base shadow-glow transition-all transform hover:-translate-y-0.5">
                             Inscris-toi gratuitement et commence ton aventure !
                         </button>
                     </div>
@@ -822,7 +819,7 @@
                 <!-- Colonne 1 : Marque -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-2.5">
-                        <span class="font-zain font-extrabold text-2xl text-white">Et Après <span class="text-coral-500">?</span></span>
+                        <span class="font-zain font-extrabold text-2xl text-white">Et Après <span class="text-accent-500">?</span></span>
                     </div>
                     <p class="text-sm text-white/65 leading-relaxed">
                         La plateforme d'orientation par l'expérience qui aide les jeunes à explorer les métiers et décrocher des stages sans pression.
@@ -833,11 +830,11 @@
                 <div>
                     <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Explorer</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="#questionnaire" class="hover:text-coral-500 transition-colors">Questionnaire d'orientation</a></li>
-                        <li><a href="#catalogue" class="hover:text-coral-500 transition-colors">Catalogue des 12 secteurs</a></li>
-                        <li><a href="#recrutement" class="hover:text-coral-500 transition-colors">Secteurs qui recrutent le plus</a></li>
-                        <li><a href="#stages" class="hover:text-coral-500 transition-colors">Offres de stages</a></li>
-                        <li><a href="#histoire" class="hover:text-coral-500 transition-colors">Notre histoire</a></li>
+                        <li><a href="#questionnaire" class="hover:text-accent-500 transition-colors">Questionnaire d'orientation</a></li>
+                        <li><a href="#catalogue" class="hover:text-accent-500 transition-colors">Catalogue des 12 secteurs</a></li>
+                        <li><a href="#recrutement" class="hover:text-accent-500 transition-colors">Secteurs qui recrutent le plus</a></li>
+                        <li><a href="#stages" class="hover:text-accent-500 transition-colors">Offres de stages</a></li>
+                        <li><a href="#histoire" class="hover:text-accent-500 transition-colors">Notre histoire</a></li>
                     </ul>
                 </div>
 
@@ -845,10 +842,10 @@
                 <div>
                     <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Liens utiles & Partenaires</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><a href="https://www.francetravail.fr" target="_blank" rel="noopener noreferrer" class="hover:text-coral-500 transition-colors flex items-center gap-1.5">France Travail</a></li>
-                        <li><a href="https://www.unml.info" target="_blank" rel="noopener noreferrer" class="hover:text-coral-500 transition-colors flex items-center gap-1.5">Missions Locales</a></li>
-                        <li><a href="https://www.1jeune1solution.gouv.fr" target="_blank" rel="noopener noreferrer" class="hover:text-coral-500 transition-colors flex items-center gap-1.5">1jeune1solution</a></li>
-                        <li><a href="https://www.onisep.fr" target="_blank" rel="noopener noreferrer" class="hover:text-coral-500 transition-colors flex items-center gap-1.5">Onisep</a></li>
+                        <li><a href="https://www.francetravail.fr" target="_blank" rel="noopener noreferrer" class="hover:text-accent-500 transition-colors flex items-center gap-1.5">France Travail</a></li>
+                        <li><a href="https://www.unml.info" target="_blank" rel="noopener noreferrer" class="hover:text-accent-500 transition-colors flex items-center gap-1.5">Missions Locales</a></li>
+                        <li><a href="https://www.1jeune1solution.gouv.fr" target="_blank" rel="noopener noreferrer" class="hover:text-accent-500 transition-colors flex items-center gap-1.5">1jeune1solution</a></li>
+                        <li><a href="https://www.onisep.fr" target="_blank" rel="noopener noreferrer" class="hover:text-accent-500 transition-colors flex items-center gap-1.5">Onisep</a></li>
                     </ul>
                 </div>
 
@@ -856,10 +853,10 @@
                 <div>
                     <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Confiance & Données</h4>
                     <ul class="space-y-2.5 text-sm">
-                        <li><button onclick="openLegalModal('mentions')" class="hover:text-coral-500 transition-colors text-left">Mentions légales</button></li>
-                        <li><button onclick="openLegalModal('rgpd')" class="hover:text-coral-500 transition-colors text-left">Politique de confidentialité (RGPD)</button></li>
-                        <li><button onclick="openLegalModal('cookies')" class="hover:text-coral-500 transition-colors text-left">Gestion des cookies</button></li>
-                        <li><button onclick="openLegalModal('ia')" class="hover:text-coral-500 transition-colors text-left flex items-center gap-1.5">Transparence IA <span class="px-1.5 py-0.5 text-[10px] rounded bg-coral-500/20 text-coral-400 font-bold">Info</span></button></li>
+                        <li><button onclick="openLegalModal('mentions')" class="hover:text-accent-500 transition-colors text-left">Mentions légales</button></li>
+                        <li><button onclick="openLegalModal('rgpd')" class="hover:text-accent-500 transition-colors text-left">Politique de confidentialité (RGPD)</button></li>
+                        <li><button onclick="openLegalModal('cookies')" class="hover:text-accent-500 transition-colors text-left">Gestion des cookies</button></li>
+                        <li><button onclick="openLegalModal('ia')" class="hover:text-accent-500 transition-colors text-left flex items-center gap-1.5">Transparence IA <span class="px-1.5 py-0.5 text-[10px] rounded bg-accent-500 text-navy-900 font-bold">Info</span></button></li>
                     </ul>
                 </div>
             </div>
@@ -878,7 +875,7 @@
     <!-- 1. Modale Détail d'un Secteur & ses Métiers -->
     <div id="sectorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative animate-fadeIn">
-            <button onclick="closeModal('sectorModal')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand hover:bg-coral-100 text-navy-900 flex items-center justify-center transition-colors">
+            <button onclick="closeModal('sectorModal')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand hover:bg-brand-100 text-navy-900 flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <div id="sectorModalContent"></div>
@@ -888,7 +885,7 @@
     <!-- 2. Modale Postulation Simplifiée en 2 clics -->
     <div id="applyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeModal('applyModal')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand hover:bg-coral-100 text-navy-900 flex items-center justify-center transition-colors">
+            <button onclick="closeModal('applyModal')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand hover:bg-brand-100 text-navy-900 flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <div id="applyModalContent"></div>
@@ -898,7 +895,7 @@
     <!-- 3. Modale Inscription / Connexion -->
     <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeModal('authModal')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand hover:bg-coral-100 text-navy-900 flex items-center justify-center transition-colors">
+            <button onclick="closeModal('authModal')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand hover:bg-brand-100 text-navy-900 flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <div id="authModalContent"></div>
@@ -908,7 +905,7 @@
     <!-- 4. Modale Mentions Légales / RGPD / Cookies / Transparence IA -->
     <div id="legalModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-900/60 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
-            <button onclick="closeModal('legalModal')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand hover:bg-coral-100 text-navy-900 flex items-center justify-center transition-colors">
+            <button onclick="closeModal('legalModal')" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sand hover:bg-brand-100 text-navy-900 flex items-center justify-center transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <div id="legalModalContent"></div>
@@ -937,7 +934,7 @@
                 title: 'Informatique, Tech et Numérique',
                 icon: '💻',
                 tag: 'digital',
-                color: 'bg-blue-50 text-blue-600',
+                color: 'bg-brand-50 text-brand-600',
                 description: 'Conçois des sites, protège les systèmes, analyse des données ou imagine les interfaces numériques de demain.',
                 jobs: [
                     'Développeur web/logiciel',
@@ -953,7 +950,7 @@
                 title: 'Commerce, Vente et Relation Client',
                 icon: '🛍️',
                 tag: 'gestion',
-                color: 'bg-coral-50 text-coral-600',
+                color: 'bg-accent-100 text-accent-700',
                 description: 'Conseille, accompagne les clients, développe l’activité d’une boutique ou d’une entreprise.',
                 jobs: [
                     'Conseiller de vente en magasin',
@@ -969,7 +966,7 @@
                 title: 'Marketing, Communication et Médias',
                 icon: '📢',
                 tag: 'digital',
-                color: 'bg-purple-50 text-purple-600',
+                color: 'bg-navy-50 text-navy-900',
                 description: 'Anime des communautés, raconte des histoires, crée des contenus visuels et fais rayonner des projets.',
                 jobs: [
                     'Community manager',
@@ -985,7 +982,7 @@
                 title: 'Création, Design et Culture',
                 icon: '🎨',
                 tag: 'digital',
-                color: 'bg-pink-50 text-pink-600',
+                color: 'bg-brand-50 text-brand-600',
                 description: 'Exprime ta sensibilité artistique à travers l’image, l’espace, la mode, le jeu vidéo ou le spectacle vivant.',
                 jobs: [
                     'Graphiste',
@@ -1001,7 +998,7 @@
                 title: 'Administration, Gestion et Finance',
                 icon: '📊',
                 tag: 'gestion',
-                color: 'bg-amber-50 text-amber-700',
+                color: 'bg-accent-100 text-accent-700',
                 description: 'Organise, pilote les budgets, accompagne les équipes et assure la bonne marche des organisations.',
                 jobs: [
                     'Assistant administratif',
@@ -1017,7 +1014,7 @@
                 title: 'Droit et Justice',
                 icon: '⚖️',
                 tag: 'gestion',
-                color: 'bg-slate-100 text-slate-700',
+                color: 'bg-navy-50 text-navy-900',
                 description: 'Défends, conseille, sécurise les contrats et participe au fonctionnement de la justice au quotidien.',
                 jobs: [
                     'Juriste d\'entreprise',
@@ -1032,7 +1029,7 @@
                 title: 'Santé, Paramédical et Social',
                 icon: '🩺',
                 tag: 'humain',
-                color: 'bg-mint-50 text-mint-600',
+                color: 'bg-brand-50 text-brand-600',
                 description: 'Prends soin des autres, soigne, rééduque et accompagne les personnes fragiles vers plus d’autonomie.',
                 jobs: [
                     'Infirmier',
@@ -1048,7 +1045,7 @@
                 title: 'Artisanat et Métiers manuels',
                 icon: '🛠️',
                 tag: 'terrain',
-                color: 'bg-orange-50 text-orange-600',
+                color: 'bg-accent-100 text-accent-700',
                 description: 'Fabrique, répare, transforme la matière de tes mains avec des savoir-faire concrets et recherchés.',
                 jobs: [
                     'Boulanger-pâtissier',
@@ -1065,7 +1062,7 @@
                 title: 'Hôtellerie, Restauration et Tourisme',
                 icon: '🍽️',
                 tag: 'humain',
-                color: 'bg-yellow-50 text-yellow-700',
+                color: 'bg-navy-50 text-navy-900',
                 description: 'Accueille, cuisine, fais voyager et crée des expériences mémorables pour les visiteurs du monde entier.',
                 jobs: [
                     'Cuisinier',
@@ -1081,7 +1078,7 @@
                 title: 'Industrie, Ingénierie et BTP',
                 icon: '🏗️',
                 tag: 'terrain',
-                color: 'bg-indigo-50 text-indigo-600',
+                color: 'bg-brand-50 text-brand-600',
                 description: 'Conçois, construis les bâtiments, optimise la production et maintiens les équipements techniques.',
                 jobs: [
                     'Conducteur de travaux',
@@ -1096,7 +1093,7 @@
                 title: 'Logistique, Transport et Supply Chain',
                 icon: '🚚',
                 tag: 'terrain',
-                color: 'bg-cyan-50 text-cyan-700',
+                color: 'bg-accent-100 text-accent-700',
                 description: 'Orchestre les flux de marchandises pour que chaque produit arrive au bon endroit et au bon moment.',
                 jobs: [
                     'Préparateur de commandes',
@@ -1111,7 +1108,7 @@
                 title: 'Environnement, Agriculture et Monde animal',
                 icon: '🌿',
                 tag: 'terrain',
-                color: 'bg-emerald-50 text-emerald-700',
+                color: 'bg-navy-50 text-navy-900',
                 description: 'Protège la biodiversité, soigne les animaux, aménage les espaces verts et participe à la transition écologique.',
                 jobs: [
                     'Auxiliaire vétérinaire',
@@ -1148,7 +1145,7 @@
                 if (btn.dataset.tag === tag) {
                     btn.className = 'tag-filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-navy-900 text-white shrink-0 transition-all';
                 } else {
-                    btn.className = 'tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-coral-50 border border-navy-900/10 shrink-0 transition-all';
+                    btn.className = 'tag-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-navy-800 hover:bg-brand-50 border border-navy-900/10 shrink-0 transition-all';
                 }
             });
             filterSectors();
@@ -1181,9 +1178,9 @@
             const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
             container.innerHTML = `
-                <p class="text-sm font-semibold text-navy-800/70">
+                <p class="text-sm font-semibold text-navy-800/75">
                     ${totalItems} secteur${totalItems > 1 ? 's' : ''} · page ${sectorPage} sur ${totalPages}
-                    <span class="text-navy-800/50">(${from}–${to})</span>
+                    <span class="text-navy-800/75">(${from}–${to})</span>
                 </p>
                 <div class="flex items-center gap-2 flex-wrap justify-center">
                     <button onclick="goToSectorPage(${sectorPage - 1})" ${sectorPage === 1 ? 'disabled' : ''}
@@ -1224,8 +1221,8 @@
                 grid.innerHTML = `
                     <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-navy-900/10">
                         <p class="text-2xl font-bold text-navy-900 mb-2">Aucun métier trouvé pour « ${query} »</p>
-                        <p class="text-sm text-navy-800/70 mb-4">Essaie un autre mot-clé ou explore l'ensemble des 12 secteurs.</p>
-                        <button onclick="document.getElementById('jobSearchInput').value=''; setSectorTag('all');" class="px-5 py-2.5 rounded-xl bg-coral-500 text-white font-bold text-sm">Afficher tous les secteurs</button>
+                        <p class="text-sm text-navy-800/75 mb-4">Essaie un autre mot-clé ou explore l'ensemble des 12 secteurs.</p>
+                        <button onclick="document.getElementById('jobSearchInput').value=''; setSectorTag('all');" class="px-5 py-2.5 rounded-xl bg-brand-500 text-white font-bold text-sm">Afficher tous les secteurs</button>
                     </div>
                 `;
                 return;
@@ -1238,14 +1235,14 @@
             const visibleSectors = filtered.slice(start, start + SECTORS_PER_PAGE);
 
             grid.innerHTML = visibleSectors.map(sector => `
-                <div onclick="openSectorModal('${sector.id}')" class="cursor-pointer group bg-white rounded-3xl p-6 shadow-card hover:shadow-soft border border-navy-900/10 hover:border-coral-500/50 transition-all flex flex-col justify-between">
+                <div onclick="openSectorModal('${sector.id}')" class="cursor-pointer group bg-white rounded-3xl p-6 shadow-card hover:shadow-soft border border-navy-900/10 hover:border-brand-500/50 transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-end mb-4">
-                            <span class="text-xs font-bold text-navy-800/50 bg-sand px-3 py-1 rounded-full">
+                            <span class="text-xs font-bold text-navy-800/75 bg-sand px-3 py-1 rounded-full">
                                 ${sector.jobs.length} métiers
                             </span>
                         </div>
-                        <h3 class="text-2xl font-extrabold text-navy-900 group-hover:text-coral-500 transition-colors mb-2">
+                        <h3 class="text-2xl font-extrabold text-navy-900 group-hover:text-brand-500 transition-colors mb-2">
                             ${sector.title}
                         </h3>
                         <p class="text-sm text-navy-800/75 mb-4 line-clamp-2">
@@ -1257,10 +1254,10 @@
                                     ${job}
                                 </span>
                             `).join('')}
-                            ${sector.jobs.length > 3 ? `<span class="text-xs font-bold px-2 py-1 text-coral-500">+${sector.jobs.length - 3}</span>` : ''}
+                            ${sector.jobs.length > 3 ? `<span class="text-xs font-bold px-2 py-1 text-brand-500">+${sector.jobs.length - 3}</span>` : ''}
                         </div>
                     </div>
-                    <div class="pt-3 border-t border-navy-900/5 flex items-center justify-between text-sm font-bold text-navy-900 group-hover:text-coral-500">
+                    <div class="pt-3 border-t border-navy-900/5 flex items-center justify-between text-sm font-bold text-navy-900 group-hover:text-brand-500">
                         <span>Voir la fiche complète</span>
                     </div>
                 </div>
@@ -1277,7 +1274,7 @@
             const content = document.getElementById('sectorModalContent');
             content.innerHTML = `
                 <div class="mb-5">
-                    <span class="text-xs font-bold uppercase tracking-wider text-coral-500">Fiche Univers Métier</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-500">Fiche Univers Métier</span>
                     <h3 class="text-3xl font-black text-navy-900">${sector.title}</h3>
                 </div>
                 <p class="text-navy-800/80 text-base leading-relaxed mb-6">
@@ -1292,7 +1289,7 @@
                         ${sector.jobs.map(job => `
                             <div class="p-3 rounded-xl bg-cream border border-navy-900/10 flex items-center justify-between">
                                 <span class="font-bold text-sm text-navy-900">${job}</span>
-                                <span class="text-[11px] font-bold text-mint-600 bg-mint-50 px-2 py-0.5 rounded">Stage ouvert</span>
+                                <span class="text-[11px] font-bold text-navy-900 bg-navy-50 px-2 py-0.5 rounded">Stage ouvert</span>
                             </div>
                         `).join('')}
                     </div>
@@ -1308,7 +1305,7 @@
                 </div>
 
                 <div class="flex flex-col sm:flex-row gap-3">
-                    <button onclick="closeModal('sectorModal'); filterStagesBySector('${sector.id}'); document.getElementById('stages').scrollIntoView({behavior:'smooth'});" class="w-full py-3.5 px-6 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-glow transition-all">
+                    <button onclick="closeModal('sectorModal'); filterStagesBySector('${sector.id}'); document.getElementById('stages').scrollIntoView({behavior:'smooth'});" class="w-full py-3.5 px-6 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-glow transition-all">
                         Voir les stages dans ce secteur
                     </button>
                     <button onclick="closeModal('sectorModal')" class="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-sand text-navy-900 font-bold text-sm">
@@ -1388,9 +1385,9 @@
             const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
             container.innerHTML = `
-                <p class="text-sm font-semibold text-navy-800/70">
+                <p class="text-sm font-semibold text-navy-800/75">
                     ${totalItems} offre${totalItems > 1 ? 's' : ''} · page ${stagePage} sur ${totalPages}
-                    <span class="text-navy-800/50">(${from}–${to})</span>
+                    <span class="text-navy-800/75">(${from}–${to})</span>
                 </p>
                 <div class="flex items-center gap-2 flex-wrap justify-center">
                     <button onclick="goToStagePage(${stagePage - 1})" ${stagePage === 1 ? 'disabled' : ''}
@@ -1433,16 +1430,16 @@
                     grid.innerHTML = `
                         <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-navy-900/10">
                             <p class="text-2xl font-bold text-navy-900 mb-2">Les offres n'ont pas pu être chargées</p>
-                            <p class="text-sm text-navy-800/70 mb-5">Le serveur local n'est peut-être pas lancé. Démarre-le avec <code class="px-2 py-0.5 rounded bg-sand font-bold">npm start</code> puis réessaie.</p>
-                            <button onclick="loadStages()" class="px-6 py-3 rounded-2xl bg-coral-500 text-white font-bold text-sm">Réessayer</button>
+                            <p class="text-sm text-navy-800/75 mb-5">Le serveur local n'est peut-être pas lancé. Démarre-le avec <code class="px-2 py-0.5 rounded bg-sand font-bold">npm start</code> puis réessaie.</p>
+                            <button onclick="loadStages()" class="px-6 py-3 rounded-2xl bg-brand-500 text-white font-bold text-sm">Réessayer</button>
                         </div>
                     `;
                 } else {
                     grid.innerHTML = `
                         <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-navy-900/10">
                             <p class="text-2xl font-bold text-navy-900 mb-2">Aucune offre ne correspond exactement à ces critères</p>
-                            <p class="text-sm text-navy-800/70 mb-5">Élargis ta recherche pour voir toutes les opportunités d'immersion disponibles.</p>
-                            <button onclick="resetStageFilters()" class="px-6 py-3 rounded-2xl bg-coral-500 text-white font-bold text-sm">Voir toutes les offres</button>
+                            <p class="text-sm text-navy-800/75 mb-5">Élargis ta recherche pour voir toutes les opportunités d'immersion disponibles.</p>
+                            <button onclick="resetStageFilters()" class="px-6 py-3 rounded-2xl bg-brand-500 text-white font-bold text-sm">Voir toutes les offres</button>
                         </div>
                     `;
                 }
@@ -1456,27 +1453,27 @@
             const visibleStages = filtered.slice(start, start + STAGES_PER_PAGE);
 
             grid.innerHTML = visibleStages.map(stage => `
-                <div class="bg-white rounded-3xl p-6 shadow-card border border-navy-900/10 flex flex-col justify-between hover:border-coral-500/40 transition-all">
+                <div class="bg-white rounded-3xl p-6 shadow-card border border-navy-900/10 flex flex-col justify-between hover:border-brand-500/40 transition-all">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-3 py-1 rounded-full bg-mint-50 text-mint-600 text-xs font-bold">
+                            <span class="px-3 py-1 rounded-full bg-navy-50 text-navy-900 text-xs font-bold">
                                 ${stage.badge}
                             </span>
-                            <span class="text-xs font-bold text-navy-800/60 flex items-center gap-1">
+                            <span class="text-xs font-bold text-navy-800/75 flex items-center gap-1">
                                 <span aria-hidden="true">📍</span>
                                 ${stage.location}
                             </span>
                         </div>
                         <h3 class="text-2xl font-extrabold text-navy-900 mb-1">${stage.title}</h3>
-                        <p class="text-sm font-bold text-coral-600 mb-3">${stage.company}</p>
-                        <p class="text-xs font-semibold text-navy-800/60 bg-sand/80 px-3 py-1.5 rounded-xl inline-block mb-3">
+                        <p class="text-sm font-bold text-brand-600 mb-3">${stage.company}</p>
+                        <p class="text-xs font-semibold text-navy-800/75 bg-sand/80 px-3 py-1.5 rounded-xl inline-block mb-3">
                             ⏱️ ${stage.durationLabel}
                         </p>
                         <p class="text-sm text-navy-800/75 leading-relaxed mb-6">
                             ${stage.description}
                         </p>
                     </div>
-                    <button onclick="openApplyModal(${stage.id})" class="w-full py-3 px-4 rounded-2xl bg-navy-900 hover:bg-coral-500 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
+                    <button onclick="openApplyModal(${stage.id})" class="w-full py-3 px-4 rounded-2xl bg-navy-900 hover:bg-brand-500 text-white font-bold text-sm transition-all flex items-center justify-center gap-2">
                         <span>Postuler en 2 clics</span>
                     </button>
                 </div>
@@ -1520,28 +1517,28 @@
 
             const content = document.getElementById('applyModalContent');
             content.innerHTML = `
-                <span class="inline-block px-3 py-1 rounded-full bg-coral-100 text-coral-700 font-bold text-xs mb-2">
+                <span class="inline-block px-3 py-1 rounded-full bg-brand-100 text-brand-700 font-bold text-xs mb-2">
                     Candidature simplifiée • Sans lettre de motivation
                 </span>
                 <h3 class="text-2xl sm:text-3xl font-black text-navy-900 mb-1">${stage.title}</h3>
-                <p class="text-sm font-bold text-navy-800/70 mb-4">${stage.company} • ${stage.location}</p>
+                <p class="text-sm font-bold text-navy-800/75 mb-4">${stage.company} • ${stage.location}</p>
 
                 <div class="p-3.5 rounded-xl bg-sand/80 border border-navy-900/10 text-xs text-navy-800/80 font-medium mb-5">
                     Tu postules avec le compte de <strong>${fullName}</strong>.
                     ${stageDateLabel
                         ? `Tes dates de stage souhaitées : ${stageDateLabel}.`
-                        : `Pense à renseigner tes dates de stage dans <a href="mon-espace.html" class="text-coral-600 font-bold underline">mon espace</a>.`}
+                        : `Pense à renseigner tes dates de stage dans <a href="mon-espace.html" class="text-brand-600 font-bold underline">mon espace</a>.`}
                 </div>
 
                 <form onsubmit="submitQuickApplication(event, ${stage.id})" class="space-y-4">
                     <div>
                         <label class="block text-xs font-bold text-navy-900 uppercase mb-1">En 2 phrases, qu'est-ce qui t'attire ici ?</label>
-                        <textarea name="message" rows="3" required maxlength="2000" placeholder="Bonjour ! Je suis curieux(se) de découvrir ce métier car..." class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-coral-500"></textarea>
+                        <textarea name="message" rows="3" required maxlength="2000" placeholder="Bonjour ! Je suis curieux(se) de découvrir ce métier car..." class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-brand-500"></textarea>
                     </div>
-                    <div class="p-3 rounded-xl bg-mint-50 text-xs text-mint-700 font-medium">
+                    <div class="p-3 rounded-xl bg-navy-50 text-xs text-navy-900 font-medium">
                         💡 Pas de CV ? Pas de problème ! Ton message de motivation suffit pour un premier échange.
                     </div>
-                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-glow transition-all disabled:opacity-60">
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-glow transition-all disabled:opacity-60">
                         Envoyer ma demande de stage
                     </button>
                 </form>
@@ -1598,11 +1595,11 @@
 
             content.innerHTML = `
                 <div class="text-center mb-6">
-                    <div class="w-12 h-12 rounded-2xl bg-coral-500 text-white font-zain font-black text-2xl flex items-center justify-center mx-auto mb-3 shadow-glow">?</div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-500 text-white font-zain font-black text-2xl flex items-center justify-center mx-auto mb-3 shadow-glow">?</div>
                     <h3 class="text-3xl font-black text-navy-900">
                         ${isRegister ? 'Crée ton espace gratuit' : 'Content de te revoir !'}
                     </h3>
-                    <p class="text-sm text-navy-800/70 mt-1">
+                    <p class="text-sm text-navy-800/75 mt-1">
                         ${isRegister ? 'Sauvegarde tes résultats de quiz et postule aux stages en 1 clic.' : 'Accède à ton profil, tes résultats et tes candidatures.'}
                     </p>
                 </div>
@@ -1612,43 +1609,43 @@
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs font-bold text-navy-900 uppercase mb-1">Prénom</label>
-                                <input type="text" name="firstName" required maxlength="60" autocomplete="given-name" placeholder="Camille" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-coral-500">
+                                <input type="text" name="firstName" required maxlength="60" autocomplete="given-name" placeholder="Camille" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-brand-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-navy-900 uppercase mb-1">Nom</label>
-                                <input type="text" name="lastName" required maxlength="60" autocomplete="family-name" placeholder="Martin" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-coral-500">
+                                <input type="text" name="lastName" required maxlength="60" autocomplete="family-name" placeholder="Martin" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-brand-500">
                             </div>
                         </div>
                     ` : ''}
                     <div>
                         <label class="block text-xs font-bold text-navy-900 uppercase mb-1">Adresse email</label>
-                        <input type="email" name="email" required autocomplete="email" placeholder="toi@exemple.fr" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-coral-500">
+                        <input type="email" name="email" required autocomplete="email" placeholder="toi@exemple.fr" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-brand-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-navy-900 uppercase mb-1">Mot de passe</label>
-                        <input type="password" name="password" required minlength="6" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="6 caractères minimum" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-coral-500">
+                        <input type="password" name="password" required minlength="6" autocomplete="${isRegister ? 'new-password' : 'current-password'}" placeholder="6 caractères minimum" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-medium focus:outline-none focus:border-brand-500">
                     </div>
                     ${isRegister ? `
                         <div>
                             <label class="block text-xs font-bold text-navy-900 uppercase mb-1">Diplôme</label>
-                            <select name="diploma" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-semibold text-navy-900 focus:outline-none focus:border-coral-500">
+                            <select name="diploma" class="w-full px-4 py-3 rounded-xl bg-cream border border-navy-900/15 text-sm font-semibold text-navy-900 focus:outline-none focus:border-brand-500">
                                 ${DIPLOMA_OPTIONS.map(diploma => `<option value="${diploma}">${diploma}</option>`).join('')}
                             </select>
                         </div>
                         <label class="flex items-start gap-2.5 text-xs text-navy-800/75 cursor-pointer">
-                            <input type="checkbox" name="consent" required class="mt-0.5 rounded text-coral-500">
+                            <input type="checkbox" name="consent" required class="mt-0.5 rounded text-brand-500">
                             <span>J'accepte la politique de confidentialité (protection de mes données personnelles conformément au RGPD).</span>
                         </label>
                     ` : ''}
-                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-glow transition-all disabled:opacity-60">
+                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-glow transition-all disabled:opacity-60">
                         ${isRegister ? 'Commencer mon aventure' : 'Se connecter'}
                     </button>
                 </form>
 
-                <div class="mt-5 pt-4 border-t border-navy-900/10 text-center text-xs font-semibold text-navy-800/70">
+                <div class="mt-5 pt-4 border-t border-navy-900/10 text-center text-xs font-semibold text-navy-800/75">
                     ${isRegister
-                        ? `Déjà inscrit(e) ? <button onclick="openAuthModal('login')" class="text-coral-600 font-bold hover:underline">Connecte-toi</button>`
-                        : `Pas encore de compte ? <button onclick="openAuthModal('register')" class="text-coral-600 font-bold hover:underline">Inscris-toi gratuitement</button>`
+                        ? `Déjà inscrit(e) ? <button onclick="openAuthModal('login')" class="text-brand-600 font-bold hover:underline">Connecte-toi</button>`
+                        : `Pas encore de compte ? <button onclick="openAuthModal('register')" class="text-brand-600 font-bold hover:underline">Inscris-toi gratuitement</button>`
                     }
                 </div>
             `;
@@ -1743,7 +1740,7 @@
                         <p class="mb-3">Nous utilisons uniquement des cookies techniques essentiels au bon fonctionnement du questionnaire d'orientation et de ta session sécurisée.</p>
                         <div class="p-4 rounded-2xl bg-sand flex items-center justify-between mt-4">
                             <span class="font-bold text-sm text-navy-900">Cookies strictement nécessaires</span>
-                            <span class="px-3 py-1 rounded-full bg-mint-50 text-mint-600 text-xs font-bold">Toujours actifs</span>
+                            <span class="px-3 py-1 rounded-full bg-navy-50 text-navy-900 text-xs font-bold">Toujours actifs</span>
                         </div>
                     `
                 },
@@ -1752,7 +1749,7 @@
                     body: `
                         <p class="mb-3"><strong>Comment fonctionne notre moteur de recommandation ?</strong></p>
                         <p class="mb-3">Les suggestions de métiers et de secteurs issues du test « Découvre ce qui te fait vibrer » reposent sur un algorithme d'appariement transparent basé sur tes centres d'intérêt déclarés.</p>
-                        <p class="p-4 rounded-2xl bg-coral-50 text-coral-800 text-sm font-medium">
+                        <p class="p-4 rounded-2xl bg-brand-50 text-brand-700 text-sm font-medium">
                             🤝 <strong>L'humain reste maître :</strong> Aucune décision automatisée n'écarte ta candidature. Ce sont toujours de vrais humains (tuteurs, artisans, responsables RH) qui lisent tes messages et t'accueillent en stage.
                         </p>
                     `
@@ -1808,18 +1805,18 @@
             if (desktop) {
                 desktop.innerHTML = loggedIn
                     ? `
-                        <a href="mon-espace.html" class="px-4 py-2.5 text-sm font-bold text-navy-900 hover:text-coral-500 transition-colors rounded-xl">
+                        <a href="mon-espace.html" class="px-4 py-2.5 text-sm font-bold text-navy-900 hover:text-brand-500 transition-colors rounded-xl">
                             Mon espace
                         </a>
-                        <button onclick="handleLogout()" class="px-5 py-2.5 text-sm font-bold text-white bg-navy-900 hover:bg-coral-500 transition-all rounded-2xl shadow-sm">
+                        <button onclick="handleLogout()" class="px-5 py-2.5 text-sm font-bold text-white bg-navy-900 hover:bg-brand-500 transition-all rounded-2xl shadow-sm">
                             Déconnexion
                         </button>
                     `
                     : `
-                        <button onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-bold text-navy-900 hover:text-coral-500 transition-colors rounded-xl">
+                        <button onclick="openAuthModal('login')" class="px-4 py-2.5 text-sm font-bold text-navy-900 hover:text-brand-500 transition-colors rounded-xl">
                             Connexion
                         </button>
-                        <button onclick="openAuthModal('register')" class="px-5 py-2.5 text-sm font-bold text-white bg-navy-900 hover:bg-coral-500 transition-all rounded-2xl shadow-sm hover:shadow-glow">
+                        <button onclick="openAuthModal('register')" class="px-5 py-2.5 text-sm font-bold text-white bg-navy-900 hover:bg-brand-500 transition-all rounded-2xl shadow-sm hover:shadow-glow">
                             Crée ton compte
                         </button>
                     `;
@@ -1839,7 +1836,7 @@
                         <button onclick="toggleMobileMenu(); openAuthModal('login')" class="w-full py-3 rounded-xl font-bold border border-navy-900/15 text-navy-900">
                             Connexion
                         </button>
-                        <button onclick="toggleMobileMenu(); openAuthModal('register')" class="w-full py-3 rounded-xl font-bold bg-coral-500 text-white">
+                        <button onclick="toggleMobileMenu(); openAuthModal('register')" class="w-full py-3 rounded-xl font-bold bg-brand-500 text-white">
                             Inscription gratuite
                         </button>
                     `;
@@ -1888,7 +1885,7 @@
                 container.innerHTML = counselors.map((counselor) => `
                     <div class="rounded-2xl bg-white/10 border border-white/20 p-4">
                         <p class="font-extrabold text-base">${counselor.name}</p>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/60 mt-0.5">${counselor.role}</p>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-white/75 mt-0.5">${counselor.role}</p>
                         <p class="text-xs text-white/80 mt-2 leading-snug">${counselor.description}</p>
                     </div>
                 `).join('');

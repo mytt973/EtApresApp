@@ -15,41 +15,38 @@
                         'sans': ['"Zain"', 'sans-serif'],
                     },
                     colors: {
-                        cream: '#FFFDF9',
-                        sand: '#F7F2EA',
-                        coral: {
-                            50: '#FFF3EF',
-                            100: '#FFE4DC',
-                            500: '#FF6B4A',
-                            600: '#E85232',
-                            700: '#C43B1E',
+                        cream: '#F7F5E5',
+                        sand: '#EFECD5',
+                        // Bleu et orange principaux de la charte, avec leurs nuances.
+                        brand: {
+                            50: '#EBF1FF',
+                            100: '#D6E3FF',
+                            500: '#0054FF',
+                            600: '#0046D6',
+                            700: '#0038AB',
+                        },
+                        accent: {
+                            100: '#FCE4CF',
+                            500: '#E86B03',
+                            700: '#9A4500',
                         },
                         navy: {
-                            800: '#1E2942',
-                            900: '#131B2E',
-                        },
-                        mint: {
-                            50: '#EEFBF6',
-                            500: '#10B981',
-                            600: '#059669',
-                        },
-                        sunny: {
-                            100: '#FEF3C7',
-                            400: '#FBBF24',
-                            500: '#F59E0B',
+                            50: '#E8EBEF',
+                            800: '#24364F',
+                            900: '#142438',
                         }
                     },
                     boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(19, 27, 46, 0.08)',
-                        'card': '0 4px 20px -2px rgba(19, 27, 46, 0.05)',
-                        'glow': '0 10px 30px -5px rgba(255, 107, 74, 0.35)',
+                        'soft': '0 10px 40px -10px rgba(20, 36, 56, 0.08)',
+                        'card': '0 4px 20px -2px rgba(20, 36, 56, 0.05)',
+                        'glow': '0 10px 30px -5px rgba(0, 84, 255, 0.35)',
                     }
                 }
             }
         }
     </script>
     <style>
-        body { background-color: #FFFDF9; color: #131B2E; }
+        body { background-color: #F7F5E5; color: #142438; }
         h1, h2, h3, .font-display, .font-zain {
             font-family: 'Caveat Brush', cursive;
             font-weight: 400;
@@ -62,15 +59,15 @@
             width: 100%;
             padding: 0.75rem 1rem;
             border-radius: 0.75rem;
-            border: 1px solid rgba(19, 27, 46, 0.15);
-            background: #FFFDF9;
+            border: 1px solid rgba(20, 36, 56, 0.15);
+            background: #F7F5E5;
             font-size: 0.875rem;
             font-weight: 500;
-            color: #131B2E;
+            color: #142438;
         }
-        .field:focus { outline: none; border-color: #FF6B4A; box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.12); }
-        .field:disabled, .field[readonly] { background: #F7F2EA; color: rgba(19, 27, 46, 0.65); }
-        .field-label { display: block; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.35rem; color: #131B2E; }
+        .field:focus { outline: none; border-color: #0054FF; box-shadow: 0 0 0 3px rgba(0, 84, 255, 0.12); }
+        .field:disabled, .field[readonly] { background: #EFECD5; color: rgba(20, 36, 56, 0.65); }
+        .field-label { display: block; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.35rem; color: #142438; }
     </style>
 </head>
 <body class="font-sans antialiased">
@@ -80,19 +77,19 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 gap-4">
                 <a href="et_apr_s_orientation_et_stages.html" class="flex items-center">
-                    <img src="LogoEtTexte.png" alt="Et Après ? - Boussole d'orientation" class="h-10 md:h-12 w-auto object-contain">
+                    <img src="logo-et-apres.svg" alt="Et Après ? - Boussole d'orientation" class="h-10 md:h-12 w-auto object-contain">
                 </a>
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <a href="et_apr_s_orientation_et_stages.html#stages" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:text-coral-500 transition-colors">
+                    <a href="et_apr_s_orientation_et_stages.html#stages" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:text-brand-500 transition-colors">
                         Offres de stages
                     </a>
-                    <a href="et_apr_s_orientation_et_stages.html#catalogue" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:text-coral-500 transition-colors">
+                    <a href="et_apr_s_orientation_et_stages.html#catalogue" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:text-brand-500 transition-colors">
                         Secteur-métier
                     </a>
-                    <a href="et_apr_s_orientation_et_stages.html#questionnaire" class="hidden md:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:text-coral-500 transition-colors">
+                    <a href="et_apr_s_orientation_et_stages.html#questionnaire" class="hidden md:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:text-brand-500 transition-colors">
                         Refaire le test
                     </a>
-                    <button onclick="handleLogout()" class="px-4 sm:px-5 py-2.5 rounded-2xl text-sm font-bold text-white bg-navy-900 hover:bg-coral-500 transition-all shadow-sm">
+                    <button onclick="handleLogout()" class="px-4 sm:px-5 py-2.5 rounded-2xl text-sm font-bold text-white bg-navy-900 hover:bg-brand-500 transition-all shadow-sm">
                         Déconnexion
                     </button>
                     <button onclick="toggleMobileMenu()" id="mobileMenuButton" aria-expanded="false" aria-controls="mobileMenu" aria-label="Ouvrir le menu"
@@ -107,16 +104,16 @@
             <!-- Menu mobile -->
             <div id="mobileMenu" class="hidden md:hidden pb-5">
                 <nav class="flex flex-col gap-2 pt-3 border-t border-navy-900/10" aria-label="Navigation principale">
-                    <a href="et_apr_s_orientation_et_stages.html#stages" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-sand text-navy-900 hover:bg-coral-50 transition-colors">
+                    <a href="et_apr_s_orientation_et_stages.html#stages" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-sand text-navy-900 hover:bg-brand-50 transition-colors">
                         Offres de stages
                     </a>
-                    <a href="et_apr_s_orientation_et_stages.html#catalogue" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-sand text-navy-900 hover:bg-coral-50 transition-colors">
+                    <a href="et_apr_s_orientation_et_stages.html#catalogue" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-sand text-navy-900 hover:bg-brand-50 transition-colors">
                         Secteur-métier
                     </a>
-                    <a href="et_apr_s_orientation_et_stages.html#questionnaire" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-sand text-navy-900 hover:bg-coral-50 transition-colors">
+                    <a href="et_apr_s_orientation_et_stages.html#questionnaire" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-sand text-navy-900 hover:bg-brand-50 transition-colors">
                         Refaire le test
                     </a>
-                    <a href="#rendez-vous" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-coral-500 text-white hover:bg-coral-600 transition-colors">
+                    <a href="#rendez-vous" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-brand-500 text-white hover:bg-brand-600 transition-colors">
                         Prendre un RDV
                     </a>
                 </nav>
@@ -129,7 +126,7 @@
         <!-- Chargement -->
         <div id="spaceLoading" class="py-20 text-center">
             <p class="text-lg font-bold text-navy-900">Chargement de ton espace…</p>
-            <p class="text-sm text-navy-800/60 mt-2">Un instant, on récupère ton profil.</p>
+            <p class="text-sm text-navy-800/75 mt-2">Un instant, on récupère ton profil.</p>
         </div>
 
         <!-- Contenu -->
@@ -137,21 +134,21 @@
 
             <!-- Bandeau profil -->
             <section class="relative overflow-hidden rounded-3xl bg-navy-900 text-white p-7 sm:p-10 shadow-soft">
-                <div class="absolute -right-16 -top-16 w-56 h-56 bg-coral-500/25 rounded-full blur-3xl"></div>
+                <div class="absolute -right-16 -top-16 w-56 h-56 bg-brand-500/25 rounded-full blur-3xl"></div>
                 <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-6">
-                    <div id="heroInitials" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-coral-500 flex items-center justify-center text-3xl sm:text-4xl font-zain font-black shrink-0 shadow-glow">
+                    <div id="heroInitials" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-brand-500 flex items-center justify-center text-3xl sm:text-4xl font-zain font-black shrink-0 shadow-glow">
                         ?
                     </div>
                     <div class="flex-1">
-                        <p class="text-xs font-bold uppercase tracking-wider text-sunny-400 mb-1">Mon espace personnel</p>
+                        <p class="text-xs font-bold uppercase tracking-wider text-accent-500 mb-1">Mon espace personnel</p>
                         <h1 id="heroName" class="text-3xl sm:text-4xl font-black">Bonjour !</h1>
                         <p id="heroEmail" class="text-white/70 text-sm mt-1"></p>
                         <div class="flex flex-wrap gap-2 mt-3">
                             <span id="heroDiploma" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold">Diplôme : non renseigné</span>
-                            <span id="heroTopSector" class="px-3 py-1 rounded-full bg-coral-500/20 text-coral-100 text-xs font-bold">Aucun test passé</span>
+                            <span id="heroTopSector" class="px-3 py-1 rounded-full bg-brand-500/20 text-brand-100 text-xs font-bold">Aucun test passé</span>
                         </div>
                     </div>
-                    <a id="heroAction" href="et_apr_s_orientation_et_stages.html#questionnaire" class="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-sm font-bold transition-all shrink-0">
+                    <a id="heroAction" href="et_apr_s_orientation_et_stages.html#questionnaire" class="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold transition-all shrink-0">
                         Refaire le test
                     </a>
                 </div>
@@ -165,7 +162,7 @@
                     <!-- Pitch personnalisé (affiché une fois le test passé) -->
                     <section id="pitchSection" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-navy-900/10">
                         <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Mon pitch personnalisé</h2>
-                        <p class="text-sm text-navy-800/70 mt-1">Écrit à partir de ton dernier test et de ton profil, pour te présenter à une entreprise.</p>
+                        <p class="text-sm text-navy-800/75 mt-1">Écrit à partir de ton dernier test et de ton profil, pour te présenter à une entreprise.</p>
                         <p id="pitchText" class="mt-4 text-navy-900 leading-relaxed whitespace-pre-line"></p>
                         <button type="button" onclick="copyPitch()" class="mt-5 px-5 py-3 rounded-2xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition-colors">
                             Copier mon pitch
@@ -177,7 +174,7 @@
                         <div class="flex items-start justify-between gap-4 mb-5">
                             <div>
                                 <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Mes informations</h2>
-                                <p class="text-sm text-navy-800/70 mt-1">Complète ton profil pour faciliter tes candidatures.</p>
+                                <p class="text-sm text-navy-800/75 mt-1">Complète ton profil pour faciliter tes candidatures.</p>
                             </div>
                         </div>
 
@@ -224,13 +221,13 @@
                                     <input class="field" id="stageEndDate" name="stageEndDate" type="date" onchange="syncStageDateRange()">
                                 </div>
                             </div>
-                            <p class="text-xs text-navy-800/60 -mt-1">Choisis les deux dates avec le calendrier. Elles seront rappelées quand tu postules.</p>
+                            <p class="text-xs text-navy-800/75 -mt-1">Choisis les deux dates avec le calendrier. Elles seront rappelées quand tu postules.</p>
 
                             <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
-                                <button type="submit" id="profileSubmit" class="px-6 py-3 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-glow transition-all disabled:opacity-60">
+                                <button type="submit" id="profileSubmit" class="px-6 py-3 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-glow transition-all disabled:opacity-60">
                                     Enregistrer mes informations
                                 </button>
-                                <span id="profileStatus" class="text-sm font-semibold text-navy-800/65" role="status"></span>
+                                <span id="profileStatus" class="text-sm font-semibold text-navy-800/75" role="status"></span>
                             </div>
                         </form>
                     </section>
@@ -240,9 +237,9 @@
                         <div class="flex items-start justify-between gap-4 mb-5">
                             <div>
                                 <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Mes candidatures</h2>
-                                <p class="text-sm text-navy-800/70 mt-1">Les stages pour lesquels tu as envoyé une demande.</p>
+                                <p class="text-sm text-navy-800/75 mt-1">Les stages pour lesquels tu as envoyé une demande.</p>
                             </div>
-                            <a href="et_apr_s_orientation_et_stages.html#stages" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-sand hover:bg-coral-50 text-navy-900 text-xs font-bold transition-colors shrink-0">
+                            <a href="et_apr_s_orientation_et_stages.html#stages" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-sand hover:bg-brand-50 text-navy-900 text-xs font-bold transition-colors shrink-0">
                                 Voir les offres
                             </a>
                         </div>
@@ -258,16 +255,16 @@
                         <h2 class="text-xl font-extrabold text-navy-900 mb-4">En un coup d'œil</h2>
                         <div class="grid grid-cols-3 gap-3 text-center">
                             <div class="p-3 rounded-2xl bg-sand/80">
-                                <p id="statApplications" class="font-zain font-black text-3xl text-coral-500">0</p>
-                                <p class="text-[11px] font-bold text-navy-800/65 uppercase tracking-wide">Candidatures</p>
+                                <p id="statApplications" class="font-zain font-black text-3xl text-brand-500">0</p>
+                                <p class="text-[11px] font-bold text-navy-800/75 uppercase tracking-wide">Candidatures</p>
                             </div>
                             <div class="p-3 rounded-2xl bg-sand/80">
-                                <p id="statQuizzes" class="font-zain font-black text-3xl text-mint-600">0</p>
-                                <p class="text-[11px] font-bold text-navy-800/65 uppercase tracking-wide">Tests passés</p>
+                                <p id="statQuizzes" class="font-zain font-black text-3xl text-navy-900">0</p>
+                                <p class="text-[11px] font-bold text-navy-800/75 uppercase tracking-wide">Tests passés</p>
                             </div>
                             <div class="p-3 rounded-2xl bg-sand/80">
-                                <p id="statTop" class="font-zain font-black text-3xl text-sunny-500">—</p>
-                                <p class="text-[11px] font-bold text-navy-800/65 uppercase tracking-wide">Top univers</p>
+                                <p id="statTop" class="font-zain font-black text-3xl text-accent-500">—</p>
+                                <p class="text-[11px] font-bold text-navy-800/75 uppercase tracking-wide">Top univers</p>
                             </div>
                         </div>
                     </section>
@@ -277,9 +274,9 @@
                         <div class="flex items-start justify-between gap-3 mb-4">
                             <div>
                                 <h2 class="text-2xl font-extrabold text-navy-900">Mes résultats</h2>
-                                <p class="text-sm text-navy-800/70 mt-1">Tes derniers tests d'orientation.</p>
+                                <p class="text-sm text-navy-800/75 mt-1">Tes derniers tests d'orientation.</p>
                             </div>
-                            <a href="et_apr_s_orientation_et_stages.html#questionnaire" class="px-3.5 py-2 rounded-xl bg-sand hover:bg-coral-50 text-navy-900 text-xs font-bold transition-colors shrink-0">
+                            <a href="et_apr_s_orientation_et_stages.html#questionnaire" class="px-3.5 py-2 rounded-xl bg-sand hover:bg-brand-50 text-navy-900 text-xs font-bold transition-colors shrink-0">
                                 Refaire
                             </a>
                         </div>
@@ -289,7 +286,7 @@
                     <!-- Prise de rendez-vous -->
                     <section id="rendez-vous" class="scroll-mt-24 relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-navy-800 to-navy-900 text-white shadow-soft border border-navy-900/40">
                         <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/15 rounded-full blur-2xl pointer-events-none"></div>
-                        <div class="absolute -left-12 -bottom-12 w-36 h-36 bg-sunny-400/20 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="absolute -left-12 -bottom-12 w-36 h-36 bg-accent-500/20 rounded-full blur-2xl pointer-events-none"></div>
                         <div class="relative z-10">
                             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wider">
                                 Rendez-vous conseiller
@@ -307,9 +304,9 @@
     </main>
 
     <footer class="border-t border-navy-900/5 py-8 mt-4">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navy-800/55">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navy-800/75">
             <p>© 2026 Et Après ? — Tous droits réservés.</p>
-            <a href="et_apr_s_orientation_et_stages.html" class="font-bold text-navy-900 hover:text-coral-500 transition-colors">Retour au site</a>
+            <a href="et_apr_s_orientation_et_stages.html" class="font-bold text-navy-900 hover:text-brand-500 transition-colors">Retour au site</a>
         </div>
     </footer>
 
@@ -469,8 +466,8 @@
                 container.innerHTML = `
                     <div class="rounded-2xl border border-dashed border-navy-900/15 bg-cream p-6 text-center">
                         <p class="font-bold text-navy-900">Aucune candidature pour le moment</p>
-                        <p class="text-sm text-navy-800/65 mt-1">Parcours les offres de stages et postule en 2 clics.</p>
-                        <a href="et_apr_s_orientation_et_stages.html#stages" class="inline-flex mt-4 px-4 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition-colors">
+                        <p class="text-sm text-navy-800/75 mt-1">Parcours les offres de stages et postule en 2 clics.</p>
+                        <a href="et_apr_s_orientation_et_stages.html#stages" class="inline-flex mt-4 px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-colors">
                             Découvrir les stages
                         </a>
                     </div>
@@ -483,11 +480,11 @@
                     <div class="flex items-start justify-between gap-3">
                         <div>
                             <h3 class="font-extrabold text-navy-900 leading-tight">${escapeHtml(application.stageTitle)}</h3>
-                            <p class="text-sm font-bold text-coral-600 mt-0.5">${escapeHtml(application.company)} · ${escapeHtml(application.location)}</p>
+                            <p class="text-sm font-bold text-brand-600 mt-0.5">${escapeHtml(application.company)} · ${escapeHtml(application.location)}</p>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-mint-50 text-mint-600 text-[11px] font-bold shrink-0">Envoyée</span>
+                        <span class="px-2.5 py-1 rounded-full bg-navy-50 text-navy-900 text-[11px] font-bold shrink-0">Envoyée</span>
                     </div>
-                    <p class="text-xs font-semibold text-navy-800/55 mt-2">Candidature du ${formatDate(application.createdAt)}</p>
+                    <p class="text-xs font-semibold text-navy-800/75 mt-2">Candidature du ${formatDate(application.createdAt)}</p>
                     ${application.message ? `
                         <details class="mt-3">
                             <summary class="text-xs font-bold text-navy-900 cursor-pointer">Voir mon message de motivation</summary>
@@ -504,8 +501,8 @@
                 container.innerHTML = `
                     <div class="rounded-2xl border border-dashed border-navy-900/15 bg-cream p-6 text-center">
                         <p class="font-bold text-navy-900">Aucun résultat enregistré</p>
-                        <p class="text-sm text-navy-800/65 mt-1">Fais le test d'orientation pour découvrir tes univers compatibles.</p>
-                        <a href="et_apr_s_orientation_et_stages.html#questionnaire" class="inline-flex mt-4 px-4 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition-colors">
+                        <p class="text-sm text-navy-800/75 mt-1">Fais le test d'orientation pour découvrir tes univers compatibles.</p>
+                        <a href="et_apr_s_orientation_et_stages.html#questionnaire" class="inline-flex mt-4 px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition-colors">
                             Faire le test
                         </a>
                     </div>
@@ -520,10 +517,10 @@
                     <article class="rounded-2xl border border-navy-900/10 bg-cream p-4">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <p class="text-[11px] font-bold uppercase tracking-wide text-mint-600">Top affinité</p>
+                                <p class="text-[11px] font-bold uppercase tracking-wide text-navy-900">Top affinité</p>
                                 <h3 class="font-extrabold text-navy-900 leading-tight">${escapeHtml(topTitle)}</h3>
                             </div>
-                            <span class="text-[11px] font-semibold text-navy-800/50 shrink-0">${formatDate(quiz.createdAt)}</span>
+                            <span class="text-[11px] font-semibold text-navy-800/75 shrink-0">${formatDate(quiz.createdAt)}</span>
                         </div>
                         ${recommendations.length ? `
                             <div class="flex flex-wrap gap-1.5 mt-3">
@@ -590,7 +587,7 @@
             const selected = counselors.find((item) => item.id === selectedCounselorId) || null;
             return `
                 <div class="rounded-2xl bg-white/10 border border-white/20 p-4">
-                    <label for="counselorSelect" class="block text-[10px] font-bold uppercase tracking-wider text-white/60 mb-2">
+                    <label for="counselorSelect" class="block text-[10px] font-bold uppercase tracking-wider text-white/75 mb-2">
                         Choisis ton conseiller
                     </label>
                     <div class="relative">
@@ -750,7 +747,7 @@
             button.disabled = true;
             button.textContent = 'Enregistrement…';
             status.textContent = '';
-            status.className = 'text-sm font-semibold text-navy-800/65';
+            status.className = 'text-sm font-semibold text-navy-800/75';
 
             try {
                 const user = await EtApresAuth.updateProfile({
@@ -770,11 +767,11 @@
                     renderPitch(currentData);
                 }
                 status.textContent = 'Informations enregistrées ✓';
-                status.className = 'text-sm font-semibold text-mint-600';
+                status.className = 'text-sm font-semibold text-navy-900';
                 showToast('Ton profil a bien été mis à jour.');
             } catch (error) {
                 status.textContent = error.message || 'Impossible d\'enregistrer les informations.';
-                status.className = 'text-sm font-semibold text-coral-700';
+                status.className = 'text-sm font-semibold text-red-700';
             } finally {
                 button.disabled = false;
                 button.textContent = initialLabel;
