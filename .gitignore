@@ -1,0 +1,33 @@
+# Dépendances
+node_modules/
+.npm/
+
+# Builds et artefacts
+dist/
+.vite/
+
+# Backend et base de données (hébergés séparément)
+backend/
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Fichiers temporaires
+*.tmp
+*.bak

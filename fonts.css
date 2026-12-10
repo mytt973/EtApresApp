@@ -1,0 +1,21 @@
+/* =========================================================================
+   Polices locales Et Après ?
+   - Zain (Regular)       : textes courants
+   - Caveat Brush (Regular) : titres et éléments display
+   ========================================================================= */
+
+@font-face {
+  font-family: "Zain";
+  src: url("fonts/Zain-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Caveat Brush";
+  src: url("fonts/CaveatBrush-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

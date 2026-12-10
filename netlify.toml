@@ -1,0 +1,8 @@
+# Netlify : front statique uniquement.
+# Le backend et la base vivent dans backend/ et sont hébergés sur Render.
+[build]
+  command = "node scripts/pack-frontend.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon espace — Et Après ?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="fonts.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'zain': ['"Caveat Brush"', 'cursive'],
+                        'sans': ['"Zain"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF9',
+                        sand: '#F7F2EA',
+                        coral: {
+                            50: '#FFF3EF',
+                            100: '#FFE4DC',
+                            500: '#FF6B4A',
+                            600: '#E85232',
+                            700: '#C43B1E',
+                        },
+                        navy: {
+                            800: '#1E2942',
+                            900: '#131B2E',
+                        },
+                        mint: {
+                            50: '#EEFBF6',
+                            500: '#10B981',
+                            600: '#059669',
+                        },
+                        sunny: {
+                            100: '#FEF3C7',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(19, 27, 46, 0.08)',
+                        'card': '0 4px 20px -2px rgba(19, 27, 46, 0.05)',
+                        'glow': '0 10px 30px -5px rgba(255, 107, 74, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #FFFDF9; color: #131B2E; }
+        h1, h2, h3, .font-display, .font-zain {
+            font-family: 'Caveat Brush', cursive;
+            font-weight: 400;
+            font-synthesis: none;
+            font-synthesis-weight: none;
+            letter-spacing: 0.01em !important;
+            line-height: 1.18;
+        }
+        .field {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(19, 27, 46, 0.15);
+            background: #FFFDF9;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #131B2E;
+        }
+        .field:focus { outline: none; border-color: #FF6B4A; box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.12); }
+        .field:disabled, .field[readonly] { background: #F7F2EA; color: rgba(19, 27, 46, 0.65); }
+        .field-label { display: block; font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.35rem; color: #131B2E; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- En-tête -->
+    <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-navy-900/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                <a href="et_apr_s_orientation_et_stages.html" class="flex items-center">
+                    <img src="LogoEtTexte.png" alt="Et Après ? - Boussole d'orientation" class="h-10 md:h-12 w-auto object-contain">
+                </a>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="et_apr_s_orientation_et_stages.html#stages" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:text-coral-500 transition-colors">
+                        Offres de stages
+                    </a>
+                    <a href="et_apr_s_orientation_et_stages.html#catalogue" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:text-coral-500 transition-colors">
+                        Secteur-métier
+                    </a>
+                    <a href="et_apr_s_orientation_et_stages.html#questionnaire" class="hidden md:inline-flex px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 hover:text-coral-500 transition-colors">
+                        Refaire le test
+                    </a>
+                    <button onclick="handleLogout()" class="px-4 sm:px-5 py-2.5 rounded-2xl text-sm font-bold text-white bg-navy-900 hover:bg-coral-500 transition-all shadow-sm">
+                        Déconnexion
+                    </button>
+                    <button onclick="toggleMobileMenu()" id="mobileMenuButton" aria-expanded="false" aria-controls="mobileMenu" aria-label="Ouvrir le menu"
+                        class="md:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl border border-navy-900/15 text-navy-900 hover:bg-sand transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu mobile -->
+            <div id="mobileMenu" class="hidden md:hidden pb-5">
+                <nav class="flex flex-col gap-2 pt-3 border-t border-navy-900/10" aria-label="Navigation principale">
+                    <a href="et_apr_s_orientation_et_stages.html#stages" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-sand text-navy-900 hover:bg-coral-50 transition-colors">
+                        Offres de stages
+                    </a>
+                    <a href="et_apr_s_orientation_et_stages.html#catalogue" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-sand text-navy-900 hover:bg-coral-50 transition-colors">
+                        Secteur-métier
+                    </a>
+                    <a href="et_apr_s_orientation_et_stages.html#questionnaire" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-sand text-navy-900 hover:bg-coral-50 transition-colors">
+                        Refaire le test
+                    </a>
+                    <a href="#rendez-vous" onclick="closeMobileMenu()" class="px-4 py-3 rounded-xl text-sm font-bold bg-coral-500 text-white hover:bg-coral-600 transition-colors">
+                        Prendre un RDV
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+
+        <!-- Chargement -->
+        <div id="spaceLoading" class="py-20 text-center">
+            <p class="text-lg font-bold text-navy-900">Chargement de ton espace…</p>
+            <p class="text-sm text-navy-800/60 mt-2">Un instant, on récupère ton profil.</p>
+        </div>
+
+        <!-- Contenu -->
+        <div id="spaceContent" class="hidden space-y-8">
+
+            <!-- Bandeau profil -->
+            <section class="relative overflow-hidden rounded-3xl bg-navy-900 text-white p-7 sm:p-10 shadow-soft">
+                <div class="absolute -right-16 -top-16 w-56 h-56 bg-coral-500/25 rounded-full blur-3xl"></div>
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center gap-6">
+                    <div id="heroInitials" class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-coral-500 flex items-center justify-center text-3xl sm:text-4xl font-zain font-black shrink-0 shadow-glow">
+                        ?
+                    </div>
+                    <div class="flex-1">
+                        <p class="text-xs font-bold uppercase tracking-wider text-sunny-400 mb-1">Mon espace personnel</p>
+                        <h1 id="heroName" class="text-3xl sm:text-4xl font-black">Bonjour !</h1>
+                        <p id="heroEmail" class="text-white/70 text-sm mt-1"></p>
+                        <div class="flex flex-wrap gap-2 mt-3">
+                            <span id="heroDiploma" class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold">Diplôme : non renseigné</span>
+                            <span id="heroTopSector" class="px-3 py-1 rounded-full bg-coral-500/20 text-coral-100 text-xs font-bold">Aucun test passé</span>
+                        </div>
+                    </div>
+                    <a id="heroAction" href="et_apr_s_orientation_et_stages.html#questionnaire" class="inline-flex items-center justify-center px-5 py-3 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white text-sm font-bold transition-all shrink-0">
+                        Refaire le test
+                    </a>
+                </div>
+            </section>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+
+                <!-- Colonne principale -->
+                <div class="lg:col-span-7 space-y-6">
+
+                    <!-- Profil -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-navy-900/10">
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Mes informations</h2>
+                                <p class="text-sm text-navy-800/70 mt-1">Complète ton profil pour faciliter tes candidatures.</p>
+                            </div>
+                        </div>
+
+                        <form id="profileForm" onsubmit="saveProfile(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="field-label" for="firstName">Prénom</label>
+                                    <input class="field" id="firstName" name="firstName" type="text" required maxlength="60" autocomplete="given-name">
+                                </div>
+                                <div>
+                                    <label class="field-label" for="lastName">Nom</label>
+                                    <input class="field" id="lastName" name="lastName" type="text" required maxlength="60" autocomplete="family-name">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="field-label" for="email">Adresse email</label>
+                                <input class="field" id="email" name="email" type="email" readonly>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="field-label" for="city">Ville</label>
+                                    <input class="field" id="city" name="city" type="text" maxlength="80" autocomplete="address-level2" placeholder="Ex : Lyon">
+                                </div>
+                                <div>
+                                    <label class="field-label" for="phone">Téléphone</label>
+                                    <input class="field" id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="Ex : 06 12 34 56 78">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="field-label" for="diploma">Diplôme le plus élevé</label>
+                                <select class="field" id="diploma" name="diploma"></select>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="field-label" for="stageStartDate">Date de début de stage</label>
+                                    <input class="field" id="stageStartDate" name="stageStartDate" type="date" onchange="syncStageDateRange()">
+                                </div>
+                                <div>
+                                    <label class="field-label" for="stageEndDate">Date de fin de stage</label>
+                                    <input class="field" id="stageEndDate" name="stageEndDate" type="date" onchange="syncStageDateRange()">
+                                </div>
+                            </div>
+                            <p class="text-xs text-navy-800/60 -mt-1">Choisis les deux dates avec le calendrier. Elles seront rappelées quand tu postules.</p>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+                                <button type="submit" id="profileSubmit" class="px-6 py-3 rounded-2xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow-glow transition-all disabled:opacity-60">
+                                    Enregistrer mes informations
+                                </button>
+                                <span id="profileStatus" class="text-sm font-semibold text-navy-800/65" role="status"></span>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Candidatures -->
+                    <section class="bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-navy-900/10">
+                        <div class="flex items-start justify-between gap-4 mb-5">
+                            <div>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Mes candidatures</h2>
+                                <p class="text-sm text-navy-800/70 mt-1">Les stages pour lesquels tu as envoyé une demande.</p>
+                            </div>
+                            <a href="et_apr_s_orientation_et_stages.html#stages" class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-sand hover:bg-coral-50 text-navy-900 text-xs font-bold transition-colors shrink-0">
+                                Voir les offres
+                            </a>
+                        </div>
+                        <div id="applicationsList" class="space-y-3"></div>
+                    </section>
+                </div>
+
+                <!-- Colonne latérale -->
+                <div class="lg:col-span-5 space-y-6">
+
+                    <!-- Chiffres clés -->
+                    <section class="bg-white rounded-3xl p-6 shadow-card border border-navy-900/10">
+                        <h2 class="text-xl font-extrabold text-navy-900 mb-4">En un coup d'œil</h2>
+                        <div class="grid grid-cols-3 gap-3 text-center">
+                            <div class="p-3 rounded-2xl bg-sand/80">
+                                <p id="statApplications" class="font-zain font-black text-3xl text-coral-500">0</p>
+                                <p class="text-[11px] font-bold text-navy-800/65 uppercase tracking-wide">Candidatures</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-sand/80">
+                                <p id="statQuizzes" class="font-zain font-black text-3xl text-mint-600">0</p>
+                                <p class="text-[11px] font-bold text-navy-800/65 uppercase tracking-wide">Tests passés</p>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-sand/80">
+                                <p id="statTop" class="font-zain font-black text-3xl text-sunny-500">—</p>
+                                <p class="text-[11px] font-bold text-navy-800/65 uppercase tracking-wide">Top univers</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Historique des tests -->
+                    <section class="bg-white rounded-3xl p-6 shadow-card border border-navy-900/10">
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div>
+                                <h2 class="text-2xl font-extrabold text-navy-900">Mes résultats</h2>
+                                <p class="text-sm text-navy-800/70 mt-1">Tes derniers tests d'orientation.</p>
+                            </div>
+                            <a href="et_apr_s_orientation_et_stages.html#questionnaire" class="px-3.5 py-2 rounded-xl bg-sand hover:bg-coral-50 text-navy-900 text-xs font-bold transition-colors shrink-0">
+                                Refaire
+                            </a>
+                        </div>
+                        <div id="quizList" class="space-y-3"></div>
+                    </section>
+
+                    <!-- Prise de rendez-vous -->
+                    <section id="rendez-vous" class="scroll-mt-24 relative overflow-hidden rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-navy-800 to-navy-900 text-white shadow-soft border border-navy-900/40">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-white/15 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="absolute -left-12 -bottom-12 w-36 h-36 bg-sunny-400/20 rounded-full blur-2xl pointer-events-none"></div>
+                        <div class="relative z-10">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wider">
+                                Rendez-vous conseiller
+                            </span>
+                            <h2 id="appointmentTitle" class="text-2xl sm:text-3xl font-black mt-3">Prends rendez-vous</h2>
+                            <p id="appointmentText" class="text-sm text-white/85 mt-2 leading-relaxed">
+                                Un conseiller te rappelle pour faire le point sur ton projet d'orientation et tes stages.
+                            </p>
+                            <div id="appointmentBox" class="mt-5"></div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-navy-900/5 py-8 mt-4">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navy-800/55">
+            <p>© 2026 Et Après ? — Tous droits réservés.</p>
+            <a href="et_apr_s_orientation_et_stages.html" class="font-bold text-navy-900 hover:text-coral-500 transition-colors">Retour au site</a>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-white/10">
+            <span id="toastMessage" class="text-sm font-semibold">Action effectuée !</span>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="auth-client.js"></script>
+    <script>
+        const DIPLOMAS = [
+            'Non renseigné',
+            'CAP / BEP',
+            'Baccalauréat',
+            'Bac+1',
+            'Bac+2 (BTS / DUT)',
+            'Bac+3 (Licence / Bachelor)',
+            'Bac+4',
+            'Bac+5 (Master / Ingénieur)',
+            'Doctorat'
+        ];
+
+        const SECTOR_NAMES = {
+            tech: 'Informatique, Tech et Numérique',
+            commerce: 'Commerce, Vente et Relation Client',
+            marketing: 'Marketing, Communication et Médias',
+            creation: 'Création, Design et Culture',
+            admin: 'Administration, Gestion et Finance',
+            droit: 'Droit et Justice',
+            sante: 'Santé, Paramédical et Social',
+            artisanat: 'Artisanat et Métiers manuels',
+            hotellerie: 'Hôtellerie, Restauration et Tourisme',
+            industrie: 'Industrie, Ingénierie et BTP',
+            logistique: 'Logistique, Transport et Supply Chain',
+            environnement: 'Environnement, Agriculture et Monde animal'
+        };
+
+        let currentData = null;
+        let counselors = [];
+        let selectedCounselorId = '';
+        let toastTimer = null;
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, (char) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[char]));
+        }
+
+        function formatDate(value) {
+            if (!value) return '';
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return '';
+            return date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+
+        function initials(user) {
+            return `${(user.firstName || '?').charAt(0)}${(user.lastName || '').charAt(0)}`.toUpperCase();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3800);
+        }
+
+        function sectorName(id) {
+            return SECTOR_NAMES[id] || id || 'Univers inconnu';
+        }
+
+        function fillDiplomas(selected) {
+            const select = document.getElementById('diploma');
+            select.innerHTML = DIPLOMAS.map((diploma) => `
+                <option value="${escapeHtml(diploma)}"${diploma === selected ? ' selected' : ''}>${escapeHtml(diploma)}</option>
+            `).join('');
+        }
+
+        function syncStageDateRange() {
+            const start = document.getElementById('stageStartDate');
+            const end = document.getElementById('stageEndDate');
+            if (!start || !end) return;
+            end.min = start.value || '';
+            if (start.value && end.value && end.value < start.value) {
+                end.value = '';
+            }
+        }
+
+        function renderIdentity(user) {
+            document.getElementById('heroInitials').textContent = initials(user);
+            document.getElementById('heroName').textContent = `Bonjour ${user.firstName} !`;
+            document.getElementById('heroEmail').textContent = user.email || '';
+            document.getElementById('heroDiploma').textContent = `Diplôme : ${user.diploma || 'non renseigné'}`;
+
+            const firstName = document.getElementById('firstName');
+            const lastName = document.getElementById('lastName');
+            const email = document.getElementById('email');
+            const city = document.getElementById('city');
+            const phone = document.getElementById('phone');
+            const stageStartDate = document.getElementById('stageStartDate');
+            const stageEndDate = document.getElementById('stageEndDate');
+
+            firstName.value = user.firstName || '';
+            lastName.value = user.lastName || '';
+            email.value = user.email || '';
+            city.value = user.city || '';
+            phone.value = user.phone || '';
+            stageStartDate.value = user.stageStartDate || '';
+            stageEndDate.value = user.stageEndDate || '';
+            syncStageDateRange();
+            fillDiplomas(user.diploma || 'Non renseigné');
+        }
+
+        function renderStats(data) {
+            const latestQuiz = data.quizSessions[0];
+            document.getElementById('statApplications').textContent = String(data.applications.length);
+            document.getElementById('statQuizzes').textContent = String(data.quizSessions.length);
+            document.getElementById('statTop').textContent = latestQuiz ? '★' : '—';
+
+            const heroTop = document.getElementById('heroTopSector');
+            if (latestQuiz) {
+                const title = latestQuiz.topSectorTitle || sectorName(latestQuiz.topSector);
+                heroTop.textContent = `Top affinité : ${title}`;
+            } else {
+                heroTop.textContent = 'Aucun test passé';
+            }
+        }
+
+        function renderApplications(apps) {
+            const container = document.getElementById('applicationsList');
+            if (!apps.length) {
+                container.innerHTML = `
+                    <div class="rounded-2xl border border-dashed border-navy-900/15 bg-cream p-6 text-center">
+                        <p class="font-bold text-navy-900">Aucune candidature pour le moment</p>
+                        <p class="text-sm text-navy-800/65 mt-1">Parcours les offres de stages et postule en 2 clics.</p>
+                        <a href="et_apr_s_orientation_et_stages.html#stages" class="inline-flex mt-4 px-4 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition-colors">
+                            Découvrir les stages
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = apps.map((application) => `
+                <article class="rounded-2xl border border-navy-900/10 bg-cream p-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h3 class="font-extrabold text-navy-900 leading-tight">${escapeHtml(application.stageTitle)}</h3>
+                            <p class="text-sm font-bold text-coral-600 mt-0.5">${escapeHtml(application.company)} · ${escapeHtml(application.location)}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-mint-50 text-mint-600 text-[11px] font-bold shrink-0">Envoyée</span>
+                    </div>
+                    <p class="text-xs font-semibold text-navy-800/55 mt-2">Candidature du ${formatDate(application.createdAt)}</p>
+                    ${application.message ? `
+                        <details class="mt-3">
+                            <summary class="text-xs font-bold text-navy-900 cursor-pointer">Voir mon message de motivation</summary>
+                            <p class="text-xs text-navy-800/75 mt-2 leading-relaxed whitespace-pre-line">${escapeHtml(application.message)}</p>
+                        </details>
+                    ` : ''}
+                </article>
+            `).join('');
+        }
+
+        function renderQuizzes(quizzes) {
+            const container = document.getElementById('quizList');
+            if (!quizzes.length) {
+                container.innerHTML = `
+                    <div class="rounded-2xl border border-dashed border-navy-900/15 bg-cream p-6 text-center">
+                        <p class="font-bold text-navy-900">Aucun résultat enregistré</p>
+                        <p class="text-sm text-navy-800/65 mt-1">Fais le test d'orientation pour découvrir tes univers compatibles.</p>
+                        <a href="et_apr_s_orientation_et_stages.html#questionnaire" class="inline-flex mt-4 px-4 py-2.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-white text-xs font-bold transition-colors">
+                            Faire le test
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = quizzes.map((quiz) => {
+                const topTitle = quiz.topSectorTitle || sectorName(quiz.topSector);
+                const recommendations = (quiz.recommendations || []).map((id) => sectorName(id));
+                return `
+                    <article class="rounded-2xl border border-navy-900/10 bg-cream p-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wide text-mint-600">Top affinité</p>
+                                <h3 class="font-extrabold text-navy-900 leading-tight">${escapeHtml(topTitle)}</h3>
+                            </div>
+                            <span class="text-[11px] font-semibold text-navy-800/50 shrink-0">${formatDate(quiz.createdAt)}</span>
+                        </div>
+                        ${recommendations.length ? `
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                ${recommendations.map((name) => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-white border border-navy-900/10 text-[11px] font-semibold text-navy-800">${escapeHtml(name)}</span>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const button = document.getElementById('mobileMenuButton');
+            if (!menu) return;
+            menu.classList.toggle('hidden');
+            button?.setAttribute('aria-expanded', String(!menu.classList.contains('hidden')));
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const button = document.getElementById('mobileMenuButton');
+            menu?.classList.add('hidden');
+            button?.setAttribute('aria-expanded', 'false');
+        }
+
+        function scrollToAppointment(behavior = 'auto') {
+            const section = document.getElementById('rendez-vous');
+            if (!section) return;
+
+            section.scrollIntoView({ behavior: behavior, block: 'start' });
+            // Le contenu vient d'être révélé : on vérifie que la section est bien visible
+            // une fois la mise en page (polices, styles) stabilisée.
+            [250, 700].forEach((delay) => {
+                setTimeout(() => {
+                    const rect = section.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                    if (!isVisible) section.scrollIntoView({ behavior: 'auto', block: 'start' });
+                }, delay);
+            });
+        }
+
+        function renderHeroAction(user) {
+            const action = document.getElementById('heroAction');
+            if (!action) return;
+
+            if (user && user.appointmentRequested) {
+                action.textContent = 'Refaire le test';
+                action.href = 'et_apr_s_orientation_et_stages.html#questionnaire';
+                action.onclick = null;
+            } else {
+                action.textContent = 'Prends un RDV';
+                action.href = '#rendez-vous';
+                action.onclick = (event) => {
+                    event.preventDefault();
+                    scrollToAppointment('smooth');
+                };
+            }
+        }
+
+        function renderCounselorSelect() {
+            const selected = counselors.find((item) => item.id === selectedCounselorId) || null;
+            return `
+                <div class="rounded-2xl bg-white/10 border border-white/20 p-4">
+                    <label for="counselorSelect" class="block text-[10px] font-bold uppercase tracking-wider text-white/60 mb-2">
+                        Choisis ton conseiller
+                    </label>
+                    <div class="relative">
+                        <select id="counselorSelect" onchange="selectCounselor(this.value)"
+                            class="w-full appearance-none rounded-xl bg-white text-navy-900 font-semibold text-sm pl-4 pr-10 py-3 border border-white/50 focus:outline-none focus:ring-4 focus:ring-white/25 cursor-pointer">
+                            <option value="" disabled ${selected ? '' : 'selected'}>Choisir un conseiller</option>
+                            ${counselors.map((counselor) => `
+                                <option value="${escapeHtml(counselor.id)}" ${selected && selected.id === counselor.id ? 'selected' : ''}>
+                                    ${escapeHtml(counselor.name)} — ${escapeHtml(counselor.role)}
+                                </option>
+                            `).join('')}
+                        </select>
+                        <svg class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </div>
+                    <p id="counselorDescription" aria-live="polite" class="text-xs text-white/80 mt-2.5 leading-snug min-h-[2.25rem]">
+                        ${selected ? escapeHtml(selected.description) : "Sélectionne un conseiller pour découvrir sa présentation."}
+                    </p>
+                </div>
+            `;
+        }
+
+        function selectCounselor(counselorId) {
+            const counselor = counselors.find((item) => item.id === counselorId) || null;
+            const description = document.getElementById('counselorDescription');
+            const button = document.getElementById('appointmentButton');
+
+            selectedCounselorId = counselor ? counselor.id : '';
+
+            if (description) {
+                description.textContent = counselor
+                    ? counselor.description
+                    : "Sélectionne un conseiller pour découvrir sa présentation.";
+            }
+
+            if (button) {
+                button.disabled = !counselor;
+                button.textContent = counselor ? `Demander un RDV avec ${counselor.name}` : 'Choisis un conseiller';
+            }
+        }
+
+        function renderAppointment(user) {
+            const title = document.getElementById('appointmentTitle');
+            const text = document.getElementById('appointmentText');
+            const box = document.getElementById('appointmentBox');
+            if (!box || !title || !text) return;
+
+            if (user && user.appointmentRequested) {
+                const counselor = user.appointmentCounselor;
+                title.textContent = 'Rendez-vous demandé';
+                text.textContent = counselor
+                    ? `Ta demande avec ${counselor.name} est bien enregistrée.`
+                    : 'Ta demande est bien enregistrée.';
+                box.innerHTML = `
+                    <div class="rounded-2xl bg-white/15 border border-white/25 p-4">
+                        <p class="font-extrabold text-base">C'est noté ✓</p>
+                        <p class="text-sm text-white/85 mt-1">On te contacte très bientôt pour convenir d'un créneau.</p>
+                        ${counselor ? `
+                            <p class="text-xs font-bold mt-3 pt-3 border-t border-white/20">
+                                Conseiller choisi : ${escapeHtml(counselor.name)} — ${escapeHtml(counselor.role)}
+                            </p>
+                        ` : ''}
+                    </div>
+                `;
+            } else {
+                title.textContent = 'Prends rendez-vous';
+                text.textContent = "Choisis le conseiller qui te ressemble : il te rappelle pour faire le point sur ton projet d'orientation et tes stages.";
+
+                if (!counselors.length) {
+                    box.innerHTML = `
+                        <p class="text-sm text-white/85">Impossible de charger les conseillers pour le moment. Recharge la page pour réessayer.</p>
+                    `;
+                } else {
+                    box.innerHTML = `
+                        ${renderCounselorSelect()}
+                        <button id="appointmentButton" onclick="requestAppointment()" disabled
+                            class="mt-3 w-full px-6 py-3.5 rounded-2xl bg-white text-navy-900 hover:bg-cream font-bold text-sm shadow-lg transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+                            Choisis un conseiller
+                        </button>
+                        <p class="text-[11px] text-white/75 mt-2">Une seule demande suffit : nous revenons vers toi rapidement.</p>
+                    `;
+                    if (selectedCounselorId) selectCounselor(selectedCounselorId);
+                }
+            }
+
+            renderHeroAction(user);
+        }
+
+        async function requestAppointment() {
+            const button = document.getElementById('appointmentButton');
+            if (!button || button.disabled) return;
+
+            const select = document.getElementById('counselorSelect');
+            const counselorId = (select && select.value) || selectedCounselorId;
+            if (!counselorId) {
+                showToast("Choisis d'abord un conseiller.");
+                return;
+            }
+            const initialLabel = button.textContent;
+
+            button.disabled = true;
+            button.textContent = 'Envoi de la demande…';
+
+            try {
+                const user = await EtApresAuth.requestAppointment(counselorId);
+                selectedCounselorId = '';
+                if (currentData) currentData.user = user;
+                renderAppointment(user);
+                showToast('Demande de rendez-vous envoyée !');
+            } catch (error) {
+                if (error.status === 409) {
+                    try {
+                        const fresh = await EtApresAuth.me();
+                        if (currentData) {
+                            currentData.user = fresh.user;
+                            currentData.applications = fresh.applications;
+                            currentData.quizSessions = fresh.quizSessions;
+                        }
+                        renderAppointment(fresh.user);
+                    } catch {
+                        renderAppointment({ appointmentRequested: true });
+                    }
+                    showToast(error.message || 'Tu as déjà demandé un rendez-vous.');
+                } else {
+                    showToast(error.message || "Impossible d'envoyer la demande.");
+                    button.disabled = false;
+                    button.textContent = initialLabel;
+                }
+            }
+        }
+
+        function render(data) {
+            currentData = data;
+            renderIdentity(data.user);
+            renderStats(data);
+            renderApplications(data.applications || []);
+            renderQuizzes(data.quizSessions || []);
+            renderAppointment(data.user);
+            document.getElementById('spaceLoading').classList.add('hidden');
+            document.getElementById('spaceContent').classList.remove('hidden');
+
+            // Arrivée depuis la page d'accueil : on amène directement à la prise de RDV.
+            if (window.location.hash === '#rendez-vous') {
+                scrollToAppointment();
+            }
+        }
+
+        async function saveProfile(event) {
+            event.preventDefault();
+            const form = event.target;
+            const button = document.getElementById('profileSubmit');
+            const status = document.getElementById('profileStatus');
+            const initialLabel = button.textContent;
+
+            button.disabled = true;
+            button.textContent = 'Enregistrement…';
+            status.textContent = '';
+            status.className = 'text-sm font-semibold text-navy-800/65';
+
+            try {
+                const user = await EtApresAuth.updateProfile({
+                    firstName: form.firstName.value.trim(),
+                    lastName: form.lastName.value.trim(),
+                    city: form.city.value.trim(),
+                    phone: form.phone.value.trim(),
+                    diploma: form.diploma.value,
+                    stageStartDate: form.stageStartDate.value,
+                    stageEndDate: form.stageEndDate.value
+                });
+
+                if (currentData) currentData.user = user;
+                renderIdentity(user);
+                if (currentData) renderStats(currentData);
+                status.textContent = 'Informations enregistrées ✓';
+                status.className = 'text-sm font-semibold text-mint-600';
+                showToast('Ton profil a bien été mis à jour.');
+            } catch (error) {
+                status.textContent = error.message || 'Impossible d\'enregistrer les informations.';
+                status.className = 'text-sm font-semibold text-coral-700';
+            } finally {
+                button.disabled = false;
+                button.textContent = initialLabel;
+            }
+        }
+
+        async function handleLogout() {
+            await EtApresAuth.logout();
+            window.location.href = 'et_apr_s_orientation_et_stages.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!window.EtApresAuth) {
+                window.location.replace('et_apr_s_orientation_et_stages.html?auth=login&next=mon-espace.html');
+                return;
+            }
+            if (!EtApresAuth.requireAuth('mon-espace.html')) return;
+
+            try {
+                const [data, loadedCounselors] = await Promise.all([
+                    EtApresAuth.me(),
+                    EtApresAuth.getCounselors().catch(() => [])
+                ]);
+                counselors = loadedCounselors;
+                render(data);
+            } catch (error) {
+                window.location.replace(EtApresAuth.buildLoginUrl('mon-espace.html'));
+            }
+        });
+    </script>
+</body>
+</html>
