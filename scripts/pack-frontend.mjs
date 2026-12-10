@@ -49,7 +49,21 @@ for (const entry of entries) {
 
 // config.js est généré depuis la variable d'environnement Netlify
 // ETAPRES_API_BASE (URL publique du backend Render). Vide en local.
-const apiBase = String(process.env.ETAPRES_API_BASE || "").replace(/\/$/, "");
+// API_BASE / API_URL sont acceptés comme alias pour éviter les erreurs de nom.
+const rawApiBase =
+  process.env.ETAPRES_API_BASE ||
+  process.env.API_BASE ||
+  process.env.API_URL ||
+  "";
+const apiBase = String(rawApiBase).trim().replace(/\/$/, "");
+
+if (!apiBase) {
+  console.warn(
+    "ATTENTION : ETAPRES_API_BASE est vide. Le front appellera /api sur Netlify et recevra des 404. " +
+    "Renseigne l'URL publique du backend Render dans les variables d'environnement Netlify, puis relance un déploiement."
+  );
+}
+
 await writeFile(
   path.join(out, "config.js"),
   `// Généré au build Netlify.\nwindow.ETAPRES_API_BASE = ${JSON.stringify(apiBase)};\n`,

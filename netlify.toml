@@ -6,3 +6,6 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  # URL publique du backend Render. Peut être surchargée par une variable
+  # d'environnement Netlify du même nom dans l'interface.
+  ETAPRES_API_BASE = "https://etapresserv.onrender.com"

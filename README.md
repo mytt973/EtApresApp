@@ -109,14 +109,53 @@ Arrêter puis relancer `npm start` après la réinitialisation.
 2. Le fichier `netlify.toml` configure le build : il exécute
    `node scripts/pack-frontend.mjs` et publie `dist/` (front uniquement, sans le
    backend ni la base).
-3. Variable d'environnement Netlify :
-   - `ETAPRES_API_BASE` : l'URL Render, ex. `https://et-apres-api.onrender.com`
+3. L'URL de l'API est définie dans `netlify.toml` :
+   `ETAPRES_API_BASE = "https://etapresserv.onrender.com"`. Une variable
+   d'environnement Netlify du même nom peut la surcharger (autre backend).
    Le script génère `dist/config.js` avec cette valeur.
 4. Déployer. Le front appelle alors l'API Render directement (CORS autorisé via
-   `CORS_ORIGIN`).
+   `CORS_ORIGIN`, actuellement `*` sur le backend).
 
-Ordre conseillé : déployer d'abord Render, puis renseigner `ETAPRES_API_BASE`
-sur Netlify et déployer le front.
+Ordre conseillé : déployer d'abord Render, puis déployer le front Netlify.
+
+## Dépannage Netlify
+
+### La racine du site renvoie 404
+
+Netlify affiche `index.html` à l'adresse `/`. Le projet contient désormais un
+`index.html` qui redirige vers `et_apr_s_orientation_et_stages.html`, et un
+fichier `_redirects` fait de même côté Netlify. Vérifie que ces deux fichiers
+sont bien poussés sur GitHub, puis relance un déploiement.
+
+### Les données ne se chargent pas (stages, conseillers, connexion)
+
+Le front Netlify doit appeler l'API Render
+(`https://etapresserv.onrender.com`). Ouvre
+`https://etapresweb.netlify.app/config.js` :
+
+- si la ligne est `window.ETAPRES_API_BASE = "";`, la variable n'est pas
+  configurée ;
+- elle doit contenir l'URL Render, par exemple
+  `window.ETAPRES_API_BASE = "https://etapresserv.onrender.com";`.
+
+`netlify.toml` définit désormais `ETAPRES_API_BASE` par défaut. Une variable
+d'environnement Netlify du même nom peut la surcharger.
+Configuration à vérifier :
+
+1. `netlify.toml` contient bien
+   `ETAPRES_API_BASE = "https://etapresserv.onrender.com"`.
+2. Côté Render, `CORS_ORIGIN` vaut `*` (valeur actuelle) ou
+   `https://etapresweb.netlify.app`.
+3. Relancer un déploiement Netlify :
+   **Deploys → Trigger deploy → Clear cache and deploy site**.
+
+Teste directement l'API Render : `https://etapresserv.onrender.com/api/health`
+doit renvoyer `{ "ok": true }`.
+
+Le backend doit être déployé depuis le dépôt `etApresServ` (ou tout dépôt
+contenant `server.js`), avec **Start Command** `node server.js`. Il ne peut pas
+être construit depuis `EtApresApp` puisque le dossier `backend/` y est ignoré
+par `.gitignore`.
 
 ## API
 
