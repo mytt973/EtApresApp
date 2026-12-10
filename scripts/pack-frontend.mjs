@@ -14,6 +14,7 @@ const EXCLUDED_DIRS = new Set([
   "backend",
   "data",
   "dist",
+  "emailLanding",
   "node_modules",
   "scripts",
   "src",

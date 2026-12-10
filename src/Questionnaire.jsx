@@ -142,6 +142,50 @@ function getRecommendations(answers, questions) {
   return ranked.slice(0, 3);
 }
 
+/** Pitch personnalisé : visible une fois le test terminé et la personne connectée. */
+function Pitch({ answers, topSectorTitle }) {
+  const [copyState, setCopyState] = useState("idle");
+  const auth = window.EtApresAuth;
+  const pitch = window.EtApresPitch;
+  if (!auth || !pitch) return null;
+
+  if (!auth.isLoggedIn()) {
+    return (
+      <section className="q-pitch is-locked">
+        <h4 className="q-pitch-title">Ton pitch personnalisé t'attend</h4>
+        <p className="q-pitch-help">
+          Connecte-toi pour obtenir un texte de présentation écrit à partir de tes réponses.
+        </p>
+        <button type="button" className="q-pitch-btn" onClick={() => window.openAuthModal?.("login")}>
+          Voir mon pitch
+        </button>
+      </section>
+    );
+  }
+
+  const text = pitch.build(auth.getUser(), { answers, topSectorTitle });
+  if (!text) return null;
+
+  return (
+    <section className="q-pitch">
+      <h4 className="q-pitch-title">Ton pitch personnalisé</h4>
+      <p className="q-pitch-help">Écrit à partir de tes réponses, pour te présenter à une entreprise.</p>
+      <p className="q-pitch-text">{text}</p>
+      <button
+        type="button"
+        className="q-pitch-btn"
+        onClick={async () => setCopyState((await pitch.copy(text)) ? "ok" : "error")}
+      >
+        Copier mon pitch
+      </button>
+      <span className="q-pitch-status" role="status">
+        {copyState === "ok" && "Pitch copié !"}
+        {copyState === "error" && "Copie impossible : sélectionne le texte à la main."}
+      </span>
+    </section>
+  );
+}
+
 function Questionnaire() {
   const [questions, setQuestions] = useState(INITIAL_QUESTIONS);
   const [step, setStep] = useState(0);
@@ -410,6 +454,8 @@ function Questionnaire() {
               </li>
             ))}
           </ul>
+
+          <Pitch answers={answers} topSectorTitle={recommendations[0]?.title || ""} />
 
           <div className="q-result-actions">
             <a

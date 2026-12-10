@@ -88,6 +88,47 @@ Arrêter puis relancer `npm start` après la réinitialisation.
 - Après la demande, l'espace affiche le conseiller choisi et le message de
   confirmation ; le bouton du bandeau redevient « Refaire le test ».
 
+### Notification email des rendez-vous
+
+À chaque demande de rendez-vous, le backend appelle le service **EmailLanding**
+(`emailLanding/serveur.js`, hébergé séparément sur Render). Ce service envoie un
+email via Brevo à **`etapresmydigitalschool@yahoo.com`** contenant le **nom**,
+le **prénom** et l'**affinité** de l'utilisateur (le « Top affinité » de son
+dernier test d'orientation).
+
+Variables à définir côté **backend Render** :
+
+| Variable | Rôle |
+| --- | --- |
+| `EMAIL_SERVICE_URL` | URL publique du service EmailLanding, ex. `https://formulaire-et-apres-2.onrender.com` (obligatoire pour activer l'envoi) |
+| `EMAIL_REQUEST_TIMEOUT_MS` | Délai max de l'appel au service d'email (facultatif, 90000 ms par défaut : un service Render gratuit en veille met souvent 50 s ou plus à répondre) |
+
+Variables à définir côté **service EmailLanding Render** :
+
+| Variable | Rôle |
+| --- | --- |
+| `BREVO_API_KEY` | Clé API Brevo (obligatoire) |
+| `SENDER_EMAIL` | Expéditeur vérifié dans Brevo |
+| `DEST_EMAIL` | Destinataire (facultatif : `etapresmydigitalschool@yahoo.com` par défaut) |
+
+Le service expose `POST /send-appointment` avec
+`{ nom, prenom, affinite, email?, conseiller? }`. L'envoi est « best effort » :
+si l'email échoue, le rendez-vous reste enregistré et l'erreur est loguée côté
+backend.
+
+## Pitch personnalisé
+
+Une fois le test terminé **et** la personne connectée, le site affiche un texte
+de présentation à la première personne, avec un bouton « Copier mon pitch » :
+
+- sous les résultats du test ; sans connexion, une invitation à se connecter ;
+- dans `mon-espace.html`, à partir du dernier test enregistré et du profil
+  (ville, diplôme, dates de stage).
+
+Le texte est construit par `pitch.js`, sans appel externe. Ses phrases suivent
+l'ordre des questions et des options du test : si le test change, mettre à jour
+`PHRASES` dans ce fichier.
+
 ## Déploiement
 
 ### 1. API + base sur Render
@@ -181,6 +222,7 @@ par `.gitignore`.
 | `backend/data/db.json` | Base de données locale / seed |
 | `backend/package.json` | Démarrage Render (`node server.js`) |
 | `auth-client.js` | Client partagé : session, appels API, connexion/inscription |
+| `pitch.js` | Génère le pitch personnalisé à partir des réponses au test |
 | `config.js` | URL de l'API (vide en local, générée sur Netlify) |
 | `fonts.css` + `fonts/` | Polices locales : Zain (textes) et Caveat Brush (titres) |
 | `et_apr_s_orientation_et_stages.html` | Page principale (secteurs, quiz, stages, rendez-vous) |

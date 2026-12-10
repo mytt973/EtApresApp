@@ -8,7 +8,7 @@ dist/
 
 # Backend et base de données (hébergés séparément)
 backend/
-
+emailLanding/
 # Variables d'environnement et secrets
 .env
 .env.*

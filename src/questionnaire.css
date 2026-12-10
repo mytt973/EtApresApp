@@ -389,6 +389,76 @@
   outline-offset: 2px;
 }
 
+/* Pitch personnalisé ------------------------------------------------------- */
+.q-pitch {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid rgba(19, 27, 46, 0.1);
+  border-radius: 18px;
+  background: #fffdf9;
+}
+
+.q-pitch.is-locked {
+  border-style: dashed;
+  text-align: center;
+}
+
+.q-pitch-title {
+  margin: 0;
+  font-family: "Caveat Brush", "Zain", cursive;
+  font-size: 1.6rem;
+  font-weight: 400;
+  font-synthesis-weight: none;
+  line-height: 1.2;
+  color: #131b2e;
+}
+
+.q-pitch-help {
+  margin: 4px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgba(30, 41, 66, 0.8);
+}
+
+.q-pitch-text {
+  max-width: 68ch;
+  margin: 16px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-line;
+  color: #131b2e;
+}
+
+.q-pitch-btn {
+  margin-top: 18px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #131b2e;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.q-pitch-btn:hover {
+  background: #1e2942;
+}
+
+.q-pitch-btn:focus-visible {
+  outline: 2px solid #ff6b4a;
+  outline-offset: 2px;
+}
+
+.q-pitch-status {
+  margin-left: 12px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: rgba(30, 41, 66, 0.8);
+}
+
 .q-result-actions {
   display: flex;
   flex-direction: column;
